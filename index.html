@@ -8,398 +8,281 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #F7F5F2;
-  --surface: #FFFFFF;
-  --surface2: #F0EDE8;
-  --border: #E2DDD7;
-  --border2: #CCC8C0;
-  --text: #1C1917;
-  --text-muted: #78716C;
-  --text-dim: #A8A29E;
-  --accent: #1C1917;
-  --sidebar-w: 280px;
-  --header-h: 60px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
-  --shadow-lg: 0 4px 24px rgba(0,0,0,0.12);
+  --bg:#F7F5F2; --surface:#FFFFFF; --surface2:#F0EDE8;
+  --border:#E2DDD7; --border2:#CCC8C0;
+  --text:#1C1917; --text-muted:#78716C; --text-dim:#A8A29E;
+  --sidebar-w:280px; --header-h:60px;
+  --shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);
+  --shadow-lg:0 4px 24px rgba(0,0,0,0.12);
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); height:100vh; overflow:hidden; display:flex; flex-direction:column; }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;display:flex;flex-direction:column;}
 
-/* ── HEADER ── */
-.header {
-  height:var(--header-h); flex-shrink:0;
-  background:var(--surface); border-bottom:1px solid var(--border);
-  display:flex; align-items:center; padding:0 20px; gap:16px;
-  position:relative; z-index:100;
-}
-.logo { display:flex; align-items:center; gap:10px; }
-.logo-icon { width:32px; height:32px; background:var(--text); display:flex; align-items:center; justify-content:center; }
-.logo-icon span { font-family:'Lora',serif; font-size:16px; font-weight:700; color:#fff; }
-.logo-name { font-family:'Lora',serif; font-size:17px; font-weight:600; letter-spacing:-0.3px; }
-.header-sep { flex:1; }
-.view-toggle {
-  display:flex; background:var(--surface2); border-radius:6px; padding:3px; gap:2px;
-}
-.view-btn {
-  padding:5px 14px; font-size:12px; font-weight:500; border:none; background:transparent;
-  border-radius:4px; cursor:pointer; color:var(--text-muted); transition:all .15s; font-family:'DM Sans',sans-serif;
-}
-.view-btn.active { background:var(--surface); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,0.1); }
-.edit-toggle-btn {
-  display:flex; align-items:center; gap:6px;
-  padding:6px 14px; border-radius:6px; border:1px solid var(--border);
-  background:var(--surface); font-size:12px; font-weight:500; cursor:pointer;
-  color:var(--text-muted); transition:all .15s; font-family:'DM Sans',sans-serif;
-}
-.edit-toggle-btn:hover { border-color:var(--border2); color:var(--text); }
-.edit-toggle-btn.active { background:var(--text); color:#fff; border-color:var(--text); }
-.edit-mode-badge {
-  display:none; padding:4px 10px; background:#FEF3C7; color:#92400E;
-  border-radius:4px; font-size:11px; font-weight:600; letter-spacing:0.5px;
-}
-.edit-mode-badge.show { display:block; }
-.backup-btn {
-  padding:6px 12px; border-radius:6px; border:1px solid var(--border);
-  background:var(--surface); font-size:12px; cursor:pointer; color:var(--text-muted);
-  font-family:'DM Sans',sans-serif; transition:all .15s;
-}
-.backup-btn:hover { color:var(--text); border-color:var(--border2); }
+/* HEADER */
+.header{height:var(--header-h);flex-shrink:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px;z-index:100;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:32px;height:32px;background:var(--text);display:flex;align-items:center;justify-content:center;}
+.logo-icon span{font-family:'Lora',serif;font-size:16px;font-weight:700;color:#fff;}
+.logo-name{font-family:'Lora',serif;font-size:17px;font-weight:600;letter-spacing:-.3px;}
+.header-sep{flex:1;}
+.edit-mode-badge{display:none;padding:4px 10px;background:#FEF3C7;color:#92400E;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.5px;}
+.edit-mode-badge.show{display:block;}
+.view-toggle{display:flex;background:var(--surface2);border-radius:6px;padding:3px;gap:2px;}
+.view-btn{padding:5px 14px;font-size:12px;font-weight:500;border:none;background:transparent;border-radius:4px;cursor:pointer;color:var(--text-muted);transition:all .15s;font-family:'DM Sans',sans-serif;}
+.view-btn.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1);}
+.edit-toggle-btn{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:500;cursor:pointer;color:var(--text-muted);transition:all .15s;font-family:'DM Sans',sans-serif;}
+.edit-toggle-btn:hover{border-color:var(--border2);color:var(--text);}
+.edit-toggle-btn.active{background:var(--text);color:#fff;border-color:var(--text);}
+.backup-btn{display:none;padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);font-size:12px;cursor:pointer;color:var(--text-muted);font-family:'DM Sans',sans-serif;transition:all .15s;}
+.backup-btn:hover{color:var(--text);border-color:var(--border2);}
+.backup-btn.show{display:block;}
+.realtime-dot{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 2px rgba(16,185,129,.2);flex-shrink:0;}
+.realtime-dot.offline{background:#EF4444;box-shadow:0 0 0 2px rgba(239,68,68,.2);}
 
-/* ── LAYOUT ── */
-.layout { display:flex; flex:1; overflow:hidden; }
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden;}
 
-/* ── SIDEBAR ── */
-.sidebar {
-  width:var(--sidebar-w); flex-shrink:0; background:var(--surface);
-  border-right:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden;
-}
-.sidebar-search {
-  padding:12px 12px 8px; border-bottom:1px solid var(--border); flex-shrink:0;
-}
-.search-input {
-  width:100%; padding:7px 10px; background:var(--surface2); border:1px solid var(--border);
-  border-radius:5px; font-size:13px; font-family:'DM Sans',sans-serif; color:var(--text); outline:none;
-  transition:border-color .15s;
-}
-.search-input:focus { border-color:var(--border2); }
-.search-input::placeholder { color:var(--text-dim); }
-.sidebar-nav { flex:1; overflow-y:auto; padding:8px 0; }
-.sidebar-nav::-webkit-scrollbar { width:3px; }
-.sidebar-nav::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;}
+.sidebar-search{padding:12px 12px 8px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.search-input{width:100%;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border-color .15s;}
+.search-input:focus{border-color:var(--border2);}
+.search-input::placeholder{color:var(--text-dim);}
+.sidebar-nav{flex:1;overflow-y:auto;padding:8px 0;}
+.sidebar-nav::-webkit-scrollbar{width:3px;}
+.sidebar-nav::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
 
-/* Mảng */
-.mang-item { }
-.mang-header {
-  display:flex; align-items:center; gap:8px; padding:7px 12px;
-  cursor:pointer; user-select:none; transition:background .12s;
-  border-radius:4px; margin:0 4px;
-}
-.mang-header:hover { background:var(--surface2); }
-.mang-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
-.mang-name { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.6px; flex:1; }
-.mang-chevron { font-size:10px; color:var(--text-dim); transition:transform .2s; }
-.mang-item.open .mang-chevron { transform:rotate(90deg); }
-.mang-children { display:none; }
-.mang-item.open .mang-children { display:block; }
+/* Mảng in sidebar */
+.mang-item{}
+.mang-header{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;user-select:none;transition:background .12s;border-radius:4px;margin:0 4px;}
+.mang-header:hover{background:var(--surface2);}
+.mang-header.selected{background:var(--surface2);}
+.mang-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.mang-name{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;flex:1;}
+.mang-chevron{font-size:10px;color:var(--text-dim);transition:transform .2s;}
+.mang-item.open .mang-chevron{transform:rotate(90deg);}
+.mang-children{display:none;}
+.mang-item.open .mang-children{display:block;}
 
-/* Vị trí */
-.vitri-item { margin-left:8px; }
-.vitri-header {
-  display:flex; align-items:center; gap:6px; padding:6px 12px 6px 18px;
-  cursor:pointer; transition:background .12s; border-radius:4px; margin:0 4px;
-}
-.vitri-header:hover { background:var(--surface2); }
-.vitri-name { font-size:13px; font-weight:500; flex:1; color:var(--text-muted); }
-.vitri-chevron { font-size:10px; color:var(--text-dim); transition:transform .2s; }
-.vitri-item.open .vitri-chevron { transform:rotate(90deg); }
-.vitri-children { display:none; }
-.vitri-item.open .vitri-children { display:block; }
+/* Vị trí in sidebar */
+.vitri-item{margin-left:8px;}
+.vitri-header{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 18px;cursor:pointer;transition:background .12s;border-radius:4px;margin:0 4px;}
+.vitri-header:hover{background:var(--surface2);}
+.vitri-header.selected{background:var(--surface2);}
+.vitri-name{font-size:13px;font-weight:500;flex:1;color:var(--text-muted);}
+.vitri-chevron{font-size:10px;color:var(--text-dim);transition:transform .2s;}
+.vitri-item.open .vitri-chevron{transform:rotate(90deg);}
+.vitri-children{display:none;}
+.vitri-item.open .vitri-children{display:block;}
 
-/* Nghiệp vụ */
-.nghiepvu-item {
-  display:flex; align-items:center; gap:6px;
-  padding:5px 12px 5px 32px; cursor:pointer; transition:all .12s;
-  border-radius:4px; margin:0 4px; font-size:13px; color:var(--text-dim);
-  border-left:2px solid transparent;
-}
-.nghiepvu-item:hover { background:var(--surface2); color:var(--text-muted); }
-.nghiepvu-item.active { background:var(--surface2); color:var(--text); font-weight:500; }
-.nghiepvu-star { font-size:11px; color:#F59E0B; }
+/* Nghiệp vụ in sidebar */
+.nv-item{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 32px;cursor:pointer;transition:all .12s;border-radius:4px;margin:0 4px;font-size:13px;color:var(--text-dim);}
+.nv-item:hover{background:var(--surface2);color:var(--text-muted);}
+.nv-item.active{background:var(--surface2);color:var(--text);font-weight:500;}
+.nv-star{font-size:11px;color:#F59E0B;}
 
-/* Edit mode sidebar additions */
-.add-btn-small {
-  display:none; padding:3px 8px; font-size:11px; border:1px dashed var(--border2);
-  border-radius:3px; cursor:pointer; color:var(--text-dim); background:transparent;
-  font-family:'DM Sans',sans-serif; margin:2px 4px; width:calc(100% - 8px);
-  transition:all .15s;
-}
-.add-btn-small:hover { border-color:var(--text-muted); color:var(--text-muted); }
-.edit-mode .add-btn-small { display:block; }
+/* Sidebar QTT */
+.qtt-sidebar-item{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;transition:background .12s;border-radius:4px;margin:0 4px;font-size:13px;color:var(--text-muted);}
+.qtt-sidebar-item:hover{background:var(--surface2);color:var(--text);}
+.qtt-sidebar-item.active{background:var(--surface2);color:var(--text);font-weight:500;}
+.qtt-sidebar-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);flex-shrink:0;}
 
-.drag-handle {
-  display:none; cursor:grab; color:var(--text-dim); font-size:12px; padding:0 4px;
-}
-.edit-mode .drag-handle { display:block; }
+/* Edit buttons in sidebar */
+.edit-inline-btn{display:none;font-size:11px;color:var(--text-dim);padding:2px 5px;cursor:pointer;border-radius:3px;border:none;background:none;transition:all .15s;}
+.edit-inline-btn:hover{color:var(--text);background:var(--border);}
+.edit-mode .edit-inline-btn{display:inline-block;}
+.add-btn-small{display:none;padding:5px 10px;font-size:12px;border:1px dashed var(--border2);border-radius:3px;cursor:pointer;color:var(--text-dim);background:transparent;font-family:'DM Sans',sans-serif;margin:3px 8px;width:calc(100% - 16px);transition:all .15s;text-align:left;}
+.add-btn-small:hover{border-color:var(--text-muted);color:var(--text-muted);}
+.edit-mode .add-btn-small{display:block;}
 
-/* ── MAIN ── */
-.main { flex:1; overflow-y:auto; background:var(--bg); }
-.main::-webkit-scrollbar { width:4px; }
-.main::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+/* MAIN */
+.main{flex:1;overflow-y:auto;background:var(--bg);}
+.main::-webkit-scrollbar{width:4px;}
+.main::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
 
 /* Welcome */
-.welcome {
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  height:100%; text-align:center; padding:40px;
-}
-.welcome h2 { font-family:'Lora',serif; font-size:32px; font-weight:600; color:var(--border2); margin-bottom:12px; }
-.welcome p { font-size:14px; color:var(--text-dim); }
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:40px;}
+.welcome h2{font-family:'Lora',serif;font-size:32px;font-weight:600;color:var(--border2);margin-bottom:12px;}
+.welcome p{font-size:14px;color:var(--text-dim);}
 
-/* ── CONTENT VIEW ── */
-.content-pane { display:none; padding:36px 44px; max-width:820px; }
-.content-pane.active { display:block; }
+/* Content pane */
+.content-pane{display:none;padding:36px 44px;max-width:860px;}
+.content-pane.active{display:block;}
 
-.breadcrumb {
-  display:flex; align-items:center; gap:6px;
-  font-family:'DM Mono',monospace; font-size:11px; color:var(--text-dim);
-  text-transform:uppercase; letter-spacing:0.8px; margin-bottom:20px;
-}
-.breadcrumb span { }
-.breadcrumb .sep { color:var(--border2); }
+.breadcrumb{display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.8px;margin-bottom:20px;flex-wrap:wrap;}
+.breadcrumb .sep{color:var(--border2);}
+.breadcrumb .bc-link{cursor:pointer;transition:color .15s;}
+.breadcrumb .bc-link:hover{color:var(--text-muted);}
 
-/* Vị trí info card */
-.vitri-info-card {
-  background:var(--surface); border:1px solid var(--border); border-radius:8px;
-  padding:24px; margin-bottom:28px;
-}
-.vitri-info-card h1 {
-  font-family:'Lora',serif; font-size:28px; font-weight:700; margin-bottom:8px;
-  line-height:1.2;
-}
-.vitri-info-card .role-desc {
-  font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:20px;
-  padding-bottom:20px; border-bottom:1px solid var(--border);
-}
-.vitri-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-.info-block h4 {
-  font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.8px;
-  color:var(--text-dim); margin-bottom:10px; font-family:'DM Mono',monospace;
-}
-.info-list { list-style:none; }
-.info-list li {
-  font-size:13px; color:var(--text-muted); padding:4px 0;
-  display:flex; align-items:flex-start; gap:8px; line-height:1.5;
-}
-.info-list li::before { content:'→'; color:var(--text-dim); flex-shrink:0; margin-top:1px; }
+/* Mảng view */
+.mang-view-title{font-family:'Lora',serif;font-size:28px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:12px;}
+.mang-view-subtitle{font-size:14px;color:var(--text-muted);margin-bottom:28px;}
+.vitri-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.vitri-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:18px 20px;cursor:pointer;transition:all .2s;}
+.vitri-card:hover{border-color:var(--border2);box-shadow:var(--shadow);transform:translateY(-1px);}
+.vitri-card-name{font-size:15px;font-weight:600;margin-bottom:6px;}
+.vitri-card-desc{font-size:12px;color:var(--text-muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.vitri-card-count{font-size:11px;font-family:'DM Mono',monospace;color:var(--text-dim);margin-top:10px;}
 
-/* Nghiệp vụ header */
-.nghiepvu-title-row {
-  display:flex; align-items:center; gap:12px; margin-bottom:6px;
-}
-.nghiepvu-title {
-  font-family:'Lora',serif; font-size:24px; font-weight:600; flex:1;
-}
-.star-btn {
-  background:none; border:none; cursor:pointer; font-size:20px;
-  color:var(--border2); transition:all .2s; padding:4px;
-  line-height:1;
-}
-.star-btn.starred { color:#F59E0B; }
-.nghiepvu-subtitle { font-size:14px; color:var(--text-muted); margin-bottom:28px; }
+/* Vị trí view */
+.vitri-info-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px;margin-bottom:28px;}
+.vitri-info-card h1{font-family:'Lora',serif;font-size:26px;font-weight:700;margin-bottom:8px;line-height:1.2;}
+.vitri-info-card .role-desc{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.vitri-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.info-block h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim);margin-bottom:10px;font-family:'DM Mono',monospace;}
+.info-list{list-style:none;}
+.info-list li{font-size:13px;color:var(--text-muted);padding:4px 0;display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.info-list li::before{content:'→';color:var(--text-dim);flex-shrink:0;margin-top:1px;}
+.vitri-edit-btn{margin-top:16px;padding:7px 14px;border:1px solid var(--border);border-radius:5px;background:transparent;font-size:12px;cursor:pointer;color:var(--text-muted);font-family:'DM Sans',sans-serif;transition:all .15s;display:none;}
+.vitri-edit-btn:hover{border-color:var(--border2);color:var(--text);}
+.edit-mode .vitri-edit-btn{display:inline-block;}
+
+/* NV list dưới vitri view */
+.nv-section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim);font-family:'DM Mono',monospace;margin-bottom:14px;}
+.nv-list-cards{display:flex;flex-direction:column;gap:8px;}
+.nv-list-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 16px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:12px;}
+.nv-list-card:hover{border-color:var(--border2);box-shadow:var(--shadow);}
+.nv-list-card-name{font-size:14px;font-weight:500;flex:1;}
+.nv-list-card-desc{font-size:12px;color:var(--text-muted);flex:2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
+.nv-list-card-star{color:#F59E0B;font-size:14px;}
+.nv-list-card-arrow{color:var(--text-dim);font-size:14px;}
+
+/* Nghiệp vụ detail view */
+.nv-header-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px;}
+.nv-title{font-family:'Lora',serif;font-size:26px;font-weight:600;flex:1;line-height:1.2;}
+.nv-actions{display:flex;gap:6px;flex-shrink:0;margin-top:4px;}
+.nv-action-btn{padding:6px 12px;border-radius:5px;border:1px solid var(--border);background:var(--surface);font-size:12px;cursor:pointer;color:var(--text-muted);font-family:'DM Sans',sans-serif;transition:all .15s;display:none;}
+.nv-action-btn:hover{border-color:var(--border2);color:var(--text);}
+.nv-action-btn.danger:hover{border-color:#EF4444;color:#EF4444;background:#FEF2F2;}
+.edit-mode .nv-action-btn{display:block;}
+.star-btn{background:none;border:none;cursor:pointer;font-size:20px;color:var(--border2);transition:all .2s;padding:4px;line-height:1;}
+.star-btn.starred{color:#F59E0B;}
+.nv-subtitle{font-size:14px;color:var(--text-muted);margin-bottom:28px;}
 
 /* Steps */
-.steps-list { position:relative; }
-.steps-list::before {
-  content:''; position:absolute; left:18px; top:0; bottom:0;
-  width:1px; background:var(--border);
-}
-.step-row {
-  display:flex; gap:16px; margin-bottom:16px; position:relative;
-  animation:fadeUp .25s ease both;
-}
-@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-.step-num {
-  width:36px; height:36px; border-radius:50%; flex-shrink:0;
-  display:flex; align-items:center; justify-content:center;
-  font-family:'DM Mono',monospace; font-size:12px; font-weight:500;
-  background:var(--surface); border:1px solid var(--border);
-  color:var(--text-muted); position:relative; z-index:1;
-}
-.step-card {
-  flex:1; background:var(--surface); border:1px solid var(--border);
-  border-radius:6px; padding:14px 16px; transition:border-color .15s;
-}
-.step-card:hover { border-color:var(--border2); }
-.step-card-title { font-size:14px; font-weight:600; margin-bottom:5px; }
-.step-card-desc { font-size:13px; color:var(--text-muted); line-height:1.65; }
-.step-card-note {
-  margin-top:10px; padding:8px 12px; background:#FFFBEB;
-  border-left:3px solid #F59E0B; border-radius:2px;
-  font-size:12px; color:#78350F; line-height:1.5;
-}
-.step-card-note::before { content:'⚠ '; font-weight:600; }
-.step-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; }
-.step-tag {
-  font-size:11px; font-family:'DM Mono',monospace; padding:2px 8px;
-  background:var(--surface2); border:1px solid var(--border); border-radius:3px;
-  color:var(--text-muted);
-}
-/* @mention */
-.mention { font-weight:600; color:var(--text); }
-.mention-name { font-size:11px; color:var(--text-dim); font-family:'DM Mono',monospace; }
+.steps-list{position:relative;}
+.steps-list::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:1px;background:var(--border);}
+.step-row{display:flex;gap:16px;margin-bottom:16px;position:relative;animation:fadeUp .25s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.step-num{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;background:var(--surface);border:1px solid var(--border);color:var(--text-muted);position:relative;z-index:1;}
+.step-card{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 16px;transition:border-color .15s;}
+.step-card:hover{border-color:var(--border2);}
+.step-card-title{font-size:14px;font-weight:600;margin-bottom:5px;}
+.step-card-desc{font-size:13px;color:var(--text-muted);line-height:1.65;}
+.step-card-note{margin-top:10px;padding:8px 12px;background:#FFFBEB;border-left:3px solid #F59E0B;border-radius:2px;font-size:12px;color:#78350F;line-height:1.5;}
+.step-card-note::before{content:'⚠ ';font-weight:600;}
+.step-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.step-tag{font-size:11px;font-family:'DM Mono',monospace;padding:2px 8px;background:var(--surface2);border:1px solid var(--border);border-radius:3px;color:var(--text-muted);}
+.step-edit-controls{display:none;flex-shrink:0;flex-direction:column;gap:4px;justify-content:center;}
+.edit-mode .step-edit-controls{display:flex;}
+.step-edit-btn{width:26px;height:26px;border-radius:4px;border:1px solid var(--border);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-dim);transition:all .15s;}
+.step-edit-btn:hover{border-color:var(--border2);color:var(--text);}
+.step-edit-btn.delete:hover{border-color:#EF4444;color:#EF4444;background:#FEF2F2;}
+.add-step-btn{display:none;margin-top:12px;padding:10px;border:1px dashed var(--border2);border-radius:6px;background:transparent;cursor:pointer;font-size:13px;color:var(--text-dim);font-family:'DM Sans',sans-serif;transition:all .15s;width:100%;}
+.add-step-btn:hover{border-color:var(--text-muted);color:var(--text-muted);background:var(--surface);}
+.edit-mode .add-step-btn{display:block;}
+.mention-highlight{background:#FEF9C3;border-radius:2px;padding:0 3px;font-weight:500;}
+.mention-name{font-size:11px;color:var(--text-dim);font-family:'DM Mono',monospace;}
 
-/* Edit controls on step */
-.step-edit-controls {
-  display:none; flex-shrink:0; flex-direction:column; gap:4px; justify-content:center;
-}
-.edit-mode .step-edit-controls { display:flex; }
-.step-edit-btn {
-  width:26px; height:26px; border-radius:4px; border:1px solid var(--border);
-  background:var(--surface); cursor:pointer; display:flex; align-items:center;
-  justify-content:center; font-size:12px; color:var(--text-dim); transition:all .15s;
-}
-.step-edit-btn:hover { border-color:var(--border2); color:var(--text); }
-.step-edit-btn.delete:hover { border-color:#EF4444; color:#EF4444; background:#FEF2F2; }
-.add-step-btn {
-  display:none; margin-top:12px; padding:10px; border:1px dashed var(--border2);
-  border-radius:6px; background:transparent; cursor:pointer; font-size:13px;
-  color:var(--text-dim); font-family:'DM Sans',sans-serif; transition:all .15s; width:100%;
-}
-.add-step-btn:hover { border-color:var(--text-muted); color:var(--text-muted); background:var(--surface); }
-.edit-mode .add-step-btn { display:block; }
+/* SWIMLANE */
+.swimlane-pane{display:none;padding:36px 44px;}
+.swimlane-pane.active{display:block;}
+.swimlane-welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;text-align:center;}
+.swimlane-welcome p{color:var(--text-dim);font-size:14px;}
 
-/* ── SWIMLANE VIEW ── */
-.swimlane-pane { display:none; padding:36px 44px; }
-.swimlane-pane.active { display:block; }
-.swimlane-header { margin-bottom:28px; }
-.swimlane-header h2 { font-family:'Lora',serif; font-size:24px; font-weight:600; margin-bottom:6px; }
-.swimlane-header p { font-size:13px; color:var(--text-muted); }
+.qtt-detail-header{margin-bottom:24px;display:flex;align-items:flex-start;gap:12px;}
+.qtt-detail-title{font-family:'Lora',serif;font-size:26px;font-weight:600;flex:1;}
+.qtt-detail-desc{font-size:14px;color:var(--text-muted);margin-top:4px;}
+.qtt-edit-btn-header{padding:6px 14px;border-radius:5px;border:1px solid var(--border);background:var(--surface);font-size:12px;cursor:pointer;color:var(--text-muted);font-family:'DM Sans',sans-serif;transition:all .15s;display:none;flex-shrink:0;margin-top:4px;}
+.qtt-edit-btn-header:hover{border-color:var(--border2);color:var(--text);}
+.edit-mode .qtt-edit-btn-header{display:block;}
 
-.qtt-list { display:flex; flex-direction:column; gap:40px; }
-.qtt-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
-.qtt-card-header {
-  padding:16px 20px; border-bottom:1px solid var(--border);
-  display:flex; align-items:center; gap:12px;
-}
-.qtt-card-header h3 { font-family:'Lora',serif; font-size:18px; font-weight:600; flex:1; }
-.qtt-card-header p { font-size:13px; color:var(--text-muted); }
+.swimlane-container{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface);}
+.swimlane-table{min-width:500px;width:100%;border-collapse:collapse;}
+.lane-header-cell{padding:12px 16px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;background:var(--surface2);border-bottom:2px solid var(--border);border-right:1px solid var(--border);white-space:nowrap;}
+.lane-header-cell:last-child{border-right:none;}
+.lane-header-dept{font-size:10px;font-weight:400;color:var(--text-dim);text-transform:none;letter-spacing:0;margin-top:2px;}
+.lane-body-cell{padding:12px 16px;vertical-align:top;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.lane-body-cell:last-child{border-right:none;}
+.lane-body-cell.empty{background:var(--surface2);}
+.lane-nv-block{margin-bottom:12px;}
+.lane-nv-title{font-size:13px;font-weight:600;margin-bottom:8px;padding:6px 10px;background:var(--surface2);border-radius:4px;display:flex;align-items:center;gap:6px;}
+.lane-nv-idx{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-family:'DM Mono',monospace;font-weight:500;color:#fff;flex-shrink:0;}
+.lane-step-item{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;margin-bottom:4px;background:var(--bg);border:1px solid var(--border);border-radius:4px;}
+.lane-step-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dim);flex-shrink:0;margin-top:2px;min-width:16px;}
+.lane-step-content{}
+.lane-step-title{font-size:12px;font-weight:500;margin-bottom:2px;}
+.lane-step-desc{font-size:11px;color:var(--text-muted);line-height:1.5;}
+.lane-step-note{font-size:11px;color:#92400E;background:#FFFBEB;padding:3px 6px;border-radius:2px;margin-top:4px;}
+.lane-step-note::before{content:'⚠ ';}
 
-.swimlane-container { overflow-x:auto; }
-.swimlane-table { min-width:600px; width:100%; border-collapse:collapse; }
-.lane-header {
-  padding:10px 16px; font-size:11px; font-weight:600; text-transform:uppercase;
-  letter-spacing:0.6px; background:var(--surface2); border-bottom:1px solid var(--border);
-  border-right:1px solid var(--border); color:var(--text-muted);
-}
-.lane-cell {
-  padding:12px 16px; vertical-align:top; border-right:1px solid var(--border);
-  border-bottom:1px solid var(--border); min-width:180px;
-}
-.lane-step-card {
-  background:var(--bg); border:1px solid var(--border); border-radius:5px;
-  padding:10px 12px; margin-bottom:8px; font-size:13px;
-}
-.lane-step-card .lane-step-title { font-weight:600; margin-bottom:3px; }
-.lane-step-card .lane-step-desc { font-size:12px; color:var(--text-muted); line-height:1.5; }
-.lane-step-num {
-  display:inline-block; width:20px; height:20px; border-radius:50%;
-  background:var(--text); color:#fff; font-size:10px; font-family:'DM Mono',monospace;
-  text-align:center; line-height:20px; margin-bottom:6px; flex-shrink:0;
-}
-.lane-arrow { text-align:center; color:var(--text-dim); font-size:18px; padding:4px 0; }
-
-/* ── MODALS ── */
-.overlay {
-  position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1000;
-  display:none; align-items:center; justify-content:center;
-  backdrop-filter:blur(2px);
-}
-.overlay.show { display:flex; }
-.modal {
-  background:var(--surface); border-radius:10px; padding:28px;
-  width:100%; max-width:480px; box-shadow:var(--shadow-lg);
-  animation:modalIn .2s ease;
-}
-.modal.wide { max-width:640px; }
-@keyframes modalIn { from{opacity:0;transform:scale(.97)} to{opacity:1;transform:scale(1)} }
-.modal h3 { font-family:'Lora',serif; font-size:20px; font-weight:600; margin-bottom:20px; }
-.form-group { margin-bottom:16px; }
-.form-label { display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; }
-.form-input, .form-textarea, .form-select {
-  width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:5px;
-  font-size:14px; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--surface);
-  outline:none; transition:border-color .15s;
-}
-.form-input:focus, .form-textarea:focus, .form-select:focus { border-color:var(--border2); }
-.form-textarea { min-height:80px; resize:vertical; line-height:1.6; }
-.form-textarea.tall { min-height:120px; }
-.modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:20px; }
-.btn { padding:9px 20px; border-radius:5px; font-size:14px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all .15s; border:1px solid transparent; }
-.btn-primary { background:var(--text); color:#fff; }
-.btn-primary:hover { opacity:.85; }
-.btn-ghost { background:transparent; border-color:var(--border); color:var(--text-muted); }
-.btn-ghost:hover { border-color:var(--border2); color:var(--text); }
-.btn-danger { background:#EF4444; color:#fff; }
-.btn-danger:hover { opacity:.85; }
+/* MODALS */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+.overlay.show{display:flex;}
+.modal{background:var(--surface);border-radius:10px;padding:28px;width:100%;max-width:480px;box-shadow:var(--shadow-lg);animation:modalIn .2s ease;max-height:90vh;overflow-y:auto;}
+.modal.wide{max-width:640px;}
+@keyframes modalIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.modal h3{font-family:'Lora',serif;font-size:20px;font-weight:600;margin-bottom:20px;}
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;}
+.form-input,.form-textarea,.form-select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:5px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--surface);outline:none;transition:border-color .15s;}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--border2);}
+.form-textarea{min-height:80px;resize:vertical;line-height:1.6;}
+.form-textarea.tall{min-height:120px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
+.btn{padding:9px 20px;border-radius:5px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;border:1px solid transparent;}
+.btn-primary{background:var(--text);color:#fff;}
+.btn-primary:hover{opacity:.85;}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text-muted);}
+.btn-ghost:hover{border-color:var(--border2);color:var(--text);}
+.btn-danger{background:#EF4444;color:#fff;}
+.btn-danger:hover{opacity:.85;}
 
 /* Tags editor */
-.tags-editor { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:8px; background:var(--surface2); border:1px solid var(--border); border-radius:5px; min-height:40px; }
-.tag-chip { display:flex; align-items:center; gap:4px; padding:3px 8px; background:var(--surface); border:1px solid var(--border); border-radius:3px; font-size:12px; font-family:'DM Mono',monospace; }
-.tag-chip-remove { cursor:pointer; color:var(--text-dim); font-size:14px; line-height:1; }
-.tag-chip-remove:hover { color:#EF4444; }
-.tag-add-input { border:none; background:transparent; outline:none; font-size:12px; font-family:'DM Mono',monospace; color:var(--text); min-width:80px; }
-.tag-add-input::placeholder { color:var(--text-dim); }
+.tags-editor{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;min-height:40px;cursor:text;}
+.tag-chip{display:flex;align-items:center;gap:4px;padding:3px 8px;background:var(--surface);border:1px solid var(--border);border-radius:3px;font-size:12px;font-family:'DM Mono',monospace;}
+.tag-chip-remove{cursor:pointer;color:var(--text-dim);font-size:14px;line-height:1;}
+.tag-chip-remove:hover{color:#EF4444;}
+.tag-add-input{border:none;background:transparent;outline:none;font-size:12px;font-family:'DM Mono',monospace;color:var(--text);min-width:80px;}
+.tag-add-input::placeholder{color:var(--text-dim);}
 
-/* People directory modal */
-.people-list { display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto; margin-bottom:12px; }
-.people-row { display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--surface2); border-radius:5px; }
-.people-role { font-family:'DM Mono',monospace; font-size:12px; color:var(--text-muted); flex:1; }
-.people-name-input { flex:2; padding:5px 9px; border:1px solid var(--border); border-radius:4px; font-size:13px; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--surface); outline:none; }
-.people-delete { cursor:pointer; color:var(--text-dim); padding:4px 6px; border-radius:3px; border:none; background:none; font-size:14px; }
-.people-delete:hover { color:#EF4444; }
+/* People */
+.people-list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;margin-bottom:12px;}
+.people-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface2);border-radius:5px;}
+.people-role{font-family:'DM Mono',monospace;font-size:12px;color:var(--text-muted);flex:1;}
+.people-name-input{flex:2;padding:5px 9px;border:1px solid var(--border);border-radius:4px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--surface);outline:none;}
+.people-delete{cursor:pointer;color:var(--text-dim);padding:4px 6px;border-radius:3px;border:none;background:none;font-size:14px;}
+.people-delete:hover{color:#EF4444;}
 
 /* Passcode */
-.passcode-dots { display:flex; gap:10px; justify-content:center; margin:20px 0; }
-.passcode-dot { width:12px; height:12px; border-radius:50%; border:2px solid var(--border2); background:transparent; transition:all .15s; }
-.passcode-dot.filled { background:var(--text); border-color:var(--text); }
-.passcode-input { opacity:0; position:absolute; pointer-events:none; width:0; height:0; }
-.passcode-error { text-align:center; color:#EF4444; font-size:13px; margin-top:8px; display:none; }
-.passcode-error.show { display:block; }
+.passcode-dots{display:flex;gap:10px;justify-content:center;margin:20px 0;}
+.passcode-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--border2);background:transparent;transition:all .15s;}
+.passcode-dot.filled{background:var(--text);border-color:var(--text);}
+.passcode-input-hidden{opacity:0;position:absolute;pointer-events:none;width:0;height:0;}
+.passcode-error{text-align:center;color:#EF4444;font-size:13px;margin-top:8px;display:none;}
+.passcode-error.show{display:block;}
 
-/* QTT Edit */
-.qtt-edit-list { display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto; }
-.qtt-edit-row { display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--surface2); border-radius:5px; }
-.qtt-edit-name { font-size:13px; flex:1; }
-.qtt-edit-dept { font-size:11px; font-family:'DM Mono',monospace; color:var(--text-dim); }
+/* Color swatches */
+.color-swatches{display:flex;gap:8px;flex-wrap:wrap;}
+.color-swatch{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .15s;}
+.color-swatch.selected{border-color:var(--text);transform:scale(1.1);}
 
-/* Backup modal */
-.backup-item { display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--surface2); border-radius:5px; margin-bottom:8px; }
-.backup-item-name { font-size:13px; flex:1; }
-.backup-item-date { font-size:11px; color:var(--text-dim); font-family:'DM Mono',monospace; }
-
-/* Realtime indicator */
-.realtime-dot { width:7px; height:7px; border-radius:50%; background:#10B981; box-shadow:0 0 0 2px rgba(16,185,129,0.2); }
-.realtime-dot.offline { background:#EF4444; box-shadow:0 0 0 2px rgba(239,68,68,0.2); }
+/* QTT selector */
+.qtt-nv-selected{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
+.qtt-nv-row{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface2);border-radius:4px;}
+.qtt-nv-idx{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-dim);width:20px;}
+.qtt-nv-name{flex:1;font-size:13px;}
+.qtt-nv-dept{font-size:11px;color:var(--text-dim);}
+.qtt-nv-remove{border:none;background:none;cursor:pointer;color:var(--text-dim);font-size:14px;}
+.qtt-nv-remove:hover{color:#EF4444;}
 
 /* Toast */
-.toast {
-  position:fixed; bottom:24px; right:24px; padding:12px 20px;
-  background:var(--text); color:#fff; border-radius:6px; font-size:13px;
-  box-shadow:var(--shadow-lg); z-index:2000; transform:translateY(80px);
-  transition:transform .25s ease; pointer-events:none;
-}
-.toast.show { transform:translateY(0); }
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;background:var(--text);color:#fff;border-radius:6px;font-size:13px;box-shadow:var(--shadow-lg);z-index:2000;transform:translateY(80px);transition:transform .25s ease;pointer-events:none;}
+.toast.show{transform:translateY(0);}
 
 /* Drag */
-.dragging { opacity:0.5; }
-.drag-over { border-top:2px solid var(--text) !important; }
-
-/* Color picker for mảng */
-.color-swatches { display:flex; gap:8px; flex-wrap:wrap; }
-.color-swatch { width:28px; height:28px; border-radius:50%; cursor:pointer; border:2px solid transparent; transition:all .15s; }
-.color-swatch.selected { border-color:var(--text); transform:scale(1.1); }
-
-/* Responsive text with @mention */
-.mention-highlight { background:#FEF9C3; border-radius:2px; padding:0 3px; font-weight:500; cursor:default; }
+.dragging{opacity:.5;}
+.drag-over-top{border-top:2px solid var(--text) !important;}
 </style>
 </head>
 <body>
@@ -412,164 +295,106 @@ body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text)
   </div>
   <div class="header-sep"></div>
   <div class="edit-mode-badge" id="editBadge">EDIT MODE</div>
-  <div class="view-toggle" id="viewToggle">
-    <button class="view-btn active" onclick="setView('mang')" id="btnViewMang">Theo Mảng</button>
-    <button class="view-btn" onclick="setView('qtt')" id="btnViewQtt">Theo Quy Trình</button>
+  <div class="view-toggle">
+    <button class="view-btn active" id="btnMang" onclick="setView('mang')">Theo Mảng</button>
+    <button class="view-btn" id="btnQtt" onclick="setView('qtt')">Theo Quy Trình</button>
   </div>
-  <button class="edit-toggle-btn" id="editToggleBtn" onclick="handleEditToggle()">
-    <span id="editBtnIcon">✏️</span>
-    <span id="editBtnText">Chỉnh sửa</span>
+  <button class="edit-toggle-btn" id="editBtn" onclick="handleEditToggle()">
+    <span id="editBtnIcon">✏️</span><span id="editBtnText">Chỉnh sửa</span>
   </button>
-  <button class="backup-btn" onclick="openBackupModal()">💾 Backup</button>
-  <div class="realtime-dot" id="realtimeDot" title="Kết nối Supabase"></div>
+  <button class="backup-btn" id="backupBtn" onclick="openBackupModal()">💾 Backup</button>
+  <div class="realtime-dot" id="realtimeDot"></div>
 </header>
 
 <div class="layout">
-  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-search">
-      <input class="search-input" id="searchInput" placeholder="Tìm kiếm..." oninput="filterSidebar(this.value)">
+      <input class="search-input" id="searchInput" placeholder="Tìm kiếm..." oninput="handleSearch(this.value)">
     </div>
     <nav class="sidebar-nav" id="sidebarNav"></nav>
   </aside>
-
-  <!-- MAIN -->
   <main class="main" id="mainArea">
-    <!-- Welcome -->
     <div class="welcome" id="welcomeScreen">
-      <h2>Chọn nghiệp vụ</h2>
-      <p>Chọn mảng → vị trí → nghiệp vụ ở sidebar bên trái</p>
+      <h2>Chọn nội dung</h2>
+      <p id="welcomeHint">Chọn mảng, vị trí hoặc nghiệp vụ ở sidebar bên trái</p>
     </div>
-
-    <!-- Content: Nghiệp vụ detail -->
     <div class="content-pane" id="contentPane"></div>
-
-    <!-- Swimlane view -->
-    <div class="swimlane-pane" id="swimlanePane">
-      <div class="swimlane-header">
-        <h2>Quy Trình Tổng Thể</h2>
-        <p>Luồng công việc xuyên bộ phận</p>
-      </div>
-      <div class="qtt-list" id="qttList"></div>
-      <div class="edit-mode" style="display:none" id="qttEditArea">
-        <button class="add-step-btn" style="display:block;margin-top:20px;" onclick="openAddQttModal()">+ Thêm quy trình tổng thể</button>
-      </div>
-    </div>
+    <div class="swimlane-pane" id="swimlanePane"></div>
   </main>
 </div>
 
-<!-- ── MODALS ── -->
-
-<!-- Passcode Modal -->
+<!-- PASSCODE MODAL -->
 <div class="overlay" id="passcodeOverlay">
   <div class="modal" style="max-width:360px;text-align:center;">
     <h3>Nhập mật khẩu</h3>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:4px;">Nhập passcode để vào chế độ chỉnh sửa</p>
+    <p style="font-size:13px;color:var(--text-muted);">Nhập passcode để vào chế độ chỉnh sửa</p>
     <div class="passcode-dots" id="passcodeDots">
-      <div class="passcode-dot" id="dot0"></div>
-      <div class="passcode-dot" id="dot1"></div>
-      <div class="passcode-dot" id="dot2"></div>
-      <div class="passcode-dot" id="dot3"></div>
-      <div class="passcode-dot" id="dot4"></div>
-      <div class="passcode-dot" id="dot5"></div>
-      <div class="passcode-dot" id="dot6"></div>
-      <div class="passcode-dot" id="dot7"></div>
-      <div class="passcode-dot" id="dot8"></div>
-      <div class="passcode-dot" id="dot9"></div>
+      <div class="passcode-dot" id="d0"></div><div class="passcode-dot" id="d1"></div>
+      <div class="passcode-dot" id="d2"></div><div class="passcode-dot" id="d3"></div>
+      <div class="passcode-dot" id="d4"></div><div class="passcode-dot" id="d5"></div>
+      <div class="passcode-dot" id="d6"></div><div class="passcode-dot" id="d7"></div>
+      <div class="passcode-dot" id="d8"></div><div class="passcode-dot" id="d9"></div>
     </div>
-    <input type="password" class="passcode-input" id="passcodeInput" maxlength="10" oninput="handlePasscode(this.value)" autofocus>
+    <input type="password" class="passcode-input-hidden" id="passcodeInput" maxlength="10" oninput="handlePasscodeInput(this.value)">
     <div class="passcode-error" id="passcodeError">Mật khẩu không đúng</div>
     <div class="modal-actions" style="justify-content:center;margin-top:16px;">
-      <button class="btn btn-ghost" onclick="closePasscodeModal()">Huỷ</button>
+      <button class="btn btn-ghost" onclick="closeModal('passcodeOverlay')">Huỷ</button>
       <button class="btn btn-primary" onclick="submitPasscode()">Xác nhận</button>
     </div>
   </div>
 </div>
 
-<!-- Add/Edit Mảng Modal -->
+<!-- MẢNG MODAL -->
 <div class="overlay" id="mangModal">
   <div class="modal">
     <h3 id="mangModalTitle">Thêm Mảng</h3>
-    <div class="form-group">
-      <label class="form-label">Tên Mảng</label>
-      <input class="form-input" id="mangTen" placeholder="VD: Kho, Kinh Doanh...">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Màu sắc</label>
-      <div class="color-swatches" id="colorSwatches"></div>
-    </div>
+    <div class="form-group"><label class="form-label">Tên Mảng</label><input class="form-input" id="mangTen" placeholder="VD: Kho, Kinh Doanh..."></div>
+    <div class="form-group"><label class="form-label">Màu sắc</label><div class="color-swatches" id="colorSwatches"></div></div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeMangModal()">Huỷ</button>
+      <button class="btn btn-ghost" onclick="closeModal('mangModal')">Huỷ</button>
       <button class="btn btn-danger" id="mangDeleteBtn" onclick="deleteMang()" style="display:none">Xoá</button>
       <button class="btn btn-primary" onclick="saveMang()">Lưu</button>
     </div>
   </div>
 </div>
 
-<!-- Add/Edit Vị trí Modal -->
+<!-- VỊ TRÍ MODAL -->
 <div class="overlay" id="vitriModal">
   <div class="modal wide">
     <h3 id="vitriModalTitle">Thêm Vị Trí</h3>
-    <div class="form-group">
-      <label class="form-label">Tên Vị Trí</label>
-      <input class="form-input" id="vitriTen" placeholder="VD: Thủ Kho, Nhân Viên KD...">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Mô tả vai trò</label>
-      <textarea class="form-textarea" id="vitriMoTa" placeholder="Tổng quan về vị trí này làm gì trong công ty..."></textarea>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Trách nhiệm chính (mỗi dòng 1 mục)</label>
-      <textarea class="form-textarea" id="vitriTrachNhiem" placeholder="Quản lý nhập xuất hàng&#10;Kiểm soát tồn kho..."></textarea>
-    </div>
-    <div class="form-group">
-      <label class="form-label">KPI cơ bản (mỗi dòng 1 mục)</label>
-      <textarea class="form-textarea" id="vitriKpi" placeholder="Độ chính xác tồn kho ≥ 99%&#10;Xử lý phiếu ≤ 2 giờ..."></textarea>
-    </div>
+    <div class="form-group"><label class="form-label">Tên Vị Trí</label><input class="form-input" id="vitriTen" placeholder="VD: Thủ Kho, NV Kinh Doanh..."></div>
+    <div class="form-group"><label class="form-label">Mô tả vai trò</label><textarea class="form-textarea" id="vitriMoTa" placeholder="Tổng quan vị trí này làm gì..."></textarea></div>
+    <div class="form-group"><label class="form-label">Trách nhiệm chính (mỗi dòng 1 mục)</label><textarea class="form-textarea" id="vitriTrachNhiem" placeholder="Quản lý nhập xuất hàng&#10;Kiểm soát tồn kho..."></textarea></div>
+    <div class="form-group"><label class="form-label">KPI cơ bản (mỗi dòng 1 mục)</label><textarea class="form-textarea" id="vitriKpi" placeholder="Độ chính xác ≥ 99%&#10;Xử lý phiếu ≤ 2 giờ..."></textarea></div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeVitriModal()">Huỷ</button>
+      <button class="btn btn-ghost" onclick="closeModal('vitriModal')">Huỷ</button>
       <button class="btn btn-danger" id="vitriDeleteBtn" onclick="deleteVitri()" style="display:none">Xoá</button>
       <button class="btn btn-primary" onclick="saveVitri()">Lưu</button>
     </div>
   </div>
 </div>
 
-<!-- Add/Edit Nghiệp vụ Modal -->
+<!-- NGHIỆP VỤ MODAL -->
 <div class="overlay" id="nghiepvuModal">
   <div class="modal">
-    <h3 id="nghiepvuModalTitle">Thêm Nghiệp Vụ</h3>
-    <div class="form-group">
-      <label class="form-label">Tên Nghiệp Vụ</label>
-      <input class="form-input" id="nghiepvuTen" placeholder="VD: Nhập Kho, Bán Hàng...">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Mô tả ngắn</label>
-      <textarea class="form-textarea" id="nghiepvuMoTa" placeholder="Mô tả tổng quan nghiệp vụ này..."></textarea>
-    </div>
+    <h3 id="nvModalTitle">Thêm Nghiệp Vụ</h3>
+    <div class="form-group"><label class="form-label">Tên Nghiệp Vụ</label><input class="form-input" id="nvTen" placeholder="VD: Nhập Kho, Bán Hàng..."></div>
+    <div class="form-group"><label class="form-label">Mô tả ngắn</label><textarea class="form-textarea" id="nvMoTa" placeholder="Mô tả tổng quan nghiệp vụ này..."></textarea></div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeNghiepvuModal()">Huỷ</button>
-      <button class="btn btn-danger" id="nghiepvuDeleteBtn" onclick="deleteNghiepvu()" style="display:none">Xoá</button>
+      <button class="btn btn-ghost" onclick="closeModal('nghiepvuModal')">Huỷ</button>
+      <button class="btn btn-danger" id="nvDeleteBtn" onclick="deleteNghiepvu()" style="display:none">Xoá</button>
       <button class="btn btn-primary" onclick="saveNghiepvu()">Lưu</button>
     </div>
   </div>
 </div>
 
-<!-- Add/Edit Step Modal -->
+<!-- STEP MODAL -->
 <div class="overlay" id="stepModal">
   <div class="modal wide">
     <h3 id="stepModalTitle">Thêm Bước</h3>
-    <div class="form-group">
-      <label class="form-label">Tiêu đề bước</label>
-      <input class="form-input" id="stepTieuDe" placeholder="VD: Tiếp nhận phiếu nhập...">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Mô tả chi tiết (dùng @vai_tro để tag người)</label>
-      <textarea class="form-textarea tall" id="stepMoTa" placeholder="Nhận phiếu nhập từ @saleadmin để xử lý..."></textarea>
-    </div>
-    <div class="form-group">
-      <label class="form-label">⚠ Critical Note</label>
-      <input class="form-input" id="stepNote" placeholder="Ghi chú quan trọng cần lưu ý...">
-    </div>
+    <div class="form-group"><label class="form-label">Tiêu đề bước</label><input class="form-input" id="stepTieuDe" placeholder="VD: Tiếp nhận phiếu nhập..."></div>
+    <div class="form-group"><label class="form-label">Mô tả chi tiết (dùng @vai_tro để tag người)</label><textarea class="form-textarea tall" id="stepMoTa" placeholder="Nhận phiếu từ @saleadmin để xử lý..."></textarea></div>
+    <div class="form-group"><label class="form-label">⚠ Critical Note</label><input class="form-input" id="stepNote" placeholder="Ghi chú quan trọng cần lưu ý..."></div>
     <div class="form-group">
       <label class="form-label">Tags (nhấn Enter để thêm)</label>
       <div class="tags-editor" id="tagsEditor" onclick="document.getElementById('tagInput').focus()">
@@ -577,14 +402,14 @@ body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text)
       </div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeStepModal()">Huỷ</button>
+      <button class="btn btn-ghost" onclick="closeModal('stepModal')">Huỷ</button>
       <button class="btn btn-danger" id="stepDeleteBtn" onclick="deleteStep()" style="display:none">Xoá</button>
       <button class="btn btn-primary" onclick="saveStep()">Lưu</button>
     </div>
   </div>
 </div>
 
-<!-- People Directory Modal -->
+<!-- PEOPLE MODAL -->
 <div class="overlay" id="peopleModal">
   <div class="modal">
     <h3>👥 People Directory</h3>
@@ -592,37 +417,31 @@ body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text)
     <div class="people-list" id="peopleList"></div>
     <button class="btn btn-ghost" style="width:100%;margin-bottom:16px;" onclick="addPeopleRow()">+ Thêm vai trò</button>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closePeopleModal()">Đóng</button>
+      <button class="btn btn-ghost" onclick="closeModal('peopleModal')">Đóng</button>
       <button class="btn btn-primary" onclick="savePeople()">Lưu tất cả</button>
     </div>
   </div>
 </div>
 
-<!-- Add/Edit QTT Modal -->
+<!-- QTT MODAL -->
 <div class="overlay" id="qttModal">
   <div class="modal wide">
     <h3 id="qttModalTitle">Thêm Quy Trình Tổng Thể</h3>
+    <div class="form-group"><label class="form-label">Tên quy trình</label><input class="form-input" id="qttTen" placeholder="VD: Quy trình bán hàng & giao hàng"></div>
+    <div class="form-group"><label class="form-label">Mô tả</label><textarea class="form-textarea" id="qttMoTa" placeholder="Luồng công việc từ... đến..."></textarea></div>
     <div class="form-group">
-      <label class="form-label">Tên quy trình</label>
-      <input class="form-input" id="qttTen" placeholder="VD: Quy trình bán hàng & giao hàng">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Mô tả</label>
-      <textarea class="form-textarea" id="qttMoTa" placeholder="Luồng công việc từ... đến..."></textarea>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Thêm Nghiệp Vụ (theo thứ tự luồng)</label>
-      <div id="qttNghiepvuSelector"></div>
+      <label class="form-label">Nghiệp vụ trong quy trình (theo thứ tự luồng)</label>
+      <div id="qttNvSelector"></div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeQttModal()">Huỷ</button>
+      <button class="btn btn-ghost" onclick="closeModal('qttModal')">Huỷ</button>
       <button class="btn btn-danger" id="qttDeleteBtn" onclick="deleteQtt()" style="display:none">Xoá</button>
       <button class="btn btn-primary" onclick="saveQtt()">Lưu</button>
     </div>
   </div>
 </div>
 
-<!-- Backup Modal -->
+<!-- BACKUP MODAL -->
 <div class="overlay" id="backupModal">
   <div class="modal">
     <h3>💾 Backup & Khôi Phục</h3>
@@ -637,49 +456,42 @@ body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text)
       <p style="font-size:11px;color:var(--text-dim);margin-top:8px;text-align:center;">⚠ Import sẽ ghi đè toàn bộ dữ liệu hiện tại</p>
     </div>
     <div class="modal-actions" style="margin-top:20px;">
-      <button class="btn btn-ghost" onclick="closeBackupModal()">Đóng</button>
+      <button class="btn btn-ghost" onclick="closeModal('backupModal')">Đóng</button>
     </div>
   </div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
 <script>
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 // CONFIG
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 const SUPABASE_URL = 'https://kzymndbmirgqucygyitn.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6eW1uZGJtaXJncXVjeWd5aXRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI1MjM0NzcsImV4cCI6MjA4ODA5OTQ3N30.tMYbvRU5VHclXavs9NXwR4IOuad4RtPQ_TJJ-hLDPOo';
 const PASSCODE = 'Eu09092019';
-const COLORS = ['#E8A045','#5BA87E','#7B9FD4','#E06C75','#C678DD','#56B6C2','#98C379','#D19A66','#ABB2BF'];
+const COLORS = ['#E8A045','#5BA87E','#7B9FD4','#E06C75','#C678DD','#56B6C2','#98C379','#D19A66','#4A90D9'];
 
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 // STATE
-// ═══════════════════════════════════════════
-let state = {
-  mangs: [], vi_tris: [], nghiep_vus: [], buoc_quy_trinhs: [],
-  people: [], quy_trinh_tong_thes: [], qtt_nghiep_vus: []
-};
+// ═══════════════════════════════════
+let S = { mangs:[], vi_tris:[], nghiep_vus:[], buoc_quy_trinhs:[], people:[], quy_trinh_tong_thes:[], qtt_nghiep_vus:[] };
 let editMode = false;
 let currentView = 'mang'; // 'mang' | 'qtt'
-let activeNghiepvuId = null;
-let activeVitriId = null;
+let activeMangId = null, activeVitriId = null, activeNvId = null, activeQttId = null;
 
 // Modal state
-let editingMangId = null, editingVitriId = null, editingNghiepvuId = null;
-let editingStepId = null, editingQttId = null;
-let currentMangId = null, currentVitriId = null;
+let eM = {}; // editing modal state
 let stepTags = [];
 let selectedColor = COLORS[0];
-let qttSelectedNghiepvus = [];
+let qttSelectedNvs = [];
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 // INIT
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 async function init() {
   try {
     await loadAll();
@@ -687,234 +499,311 @@ async function init() {
     setupRealtime();
     document.getElementById('realtimeDot').classList.remove('offline');
   } catch(e) {
-    console.error(e);
     document.getElementById('realtimeDot').classList.add('offline');
-    showToast('Không thể kết nối Supabase');
+    showToast('Lỗi kết nối Supabase');
+    console.error(e);
   }
 }
 
 async function loadAll() {
-  const [mangs, vi_tris, nghiep_vus, buoc, people, qtts, qtt_nv] = await Promise.all([
+  const [a,b,c,d,e,f,g] = await Promise.all([
     db.from('mangs').select('*').order('thu_tu'),
     db.from('vi_tris').select('*').order('thu_tu'),
     db.from('nghiep_vus').select('*').order('thu_tu'),
     db.from('buoc_quy_trinhs').select('*').order('thu_tu'),
     db.from('people').select('*').order('vai_tro'),
     db.from('quy_trinh_tong_thes').select('*').order('thu_tu'),
-    db.from('qtt_nghiep_vus').select('*').order('thu_tu')
+    db.from('qtt_nghiep_vus').select('*').order('thu_tu'),
   ]);
-  state.mangs = mangs.data || [];
-  state.vi_tris = vi_tris.data || [];
-  state.nghiep_vus = nghiep_vus.data || [];
-  state.buoc_quy_trinhs = buoc.data || [];
-  state.people = people.data || [];
-  state.quy_trinh_tong_thes = qtts.data || [];
-  state.qtt_nghiep_vus = qtt_nv.data || [];
+  S.mangs = a.data||[]; S.vi_tris = b.data||[]; S.nghiep_vus = c.data||[];
+  S.buoc_quy_trinhs = d.data||[]; S.people = e.data||[];
+  S.quy_trinh_tong_thes = f.data||[]; S.qtt_nghiep_vus = g.data||[];
 }
 
 function setupRealtime() {
-  db.channel('all-changes')
-    .on('postgres_changes', { event: '*', schema: 'public' }, async () => {
-      await loadAll();
-      renderSidebar();
-      if (activeNghiepvuId) renderContent(activeNghiepvuId);
-      if (currentView === 'qtt') renderSwimlanePanes();
-    })
-    .subscribe();
+  db.channel('changes').on('postgres_changes',{event:'*',schema:'public'}, async()=>{
+    await loadAll();
+    renderSidebar();
+    refreshMainPane();
+  }).subscribe();
 }
 
-// ═══════════════════════════════════════════
-// VIEW TOGGLE
-// ═══════════════════════════════════════════
-function setView(v) {
-  currentView = v;
-  document.getElementById('btnViewMang').classList.toggle('active', v === 'mang');
-  document.getElementById('btnViewQtt').classList.toggle('active', v === 'qtt');
-
-  const welcome = document.getElementById('welcomeScreen');
-  const content = document.getElementById('contentPane');
-  const swimlane = document.getElementById('swimlanePane');
-
-  if (v === 'qtt') {
-    welcome.style.display = 'none';
-    content.classList.remove('active');
-    swimlane.classList.add('active');
-    renderSwimlanePanes();
+function refreshMainPane() {
+  if (currentView === 'qtt') {
+    if (activeQttId) renderQttDetail(activeQttId);
   } else {
-    swimlane.classList.remove('active');
-    if (activeNghiepvuId) {
-      content.classList.add('active');
-      welcome.style.display = 'none';
-    } else {
-      welcome.style.display = '';
-    }
+    if (activeNvId) renderNvDetail(activeNvId);
+    else if (activeVitriId) renderVitriDetail(activeVitriId);
+    else if (activeMangId) renderMangDetail(activeMangId);
   }
 }
 
-// ═══════════════════════════════════════════
-// SIDEBAR RENDER
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
+// VIEW TOGGLE
+// ═══════════════════════════════════
+function setView(v) {
+  currentView = v;
+  document.getElementById('btnMang').classList.toggle('active', v==='mang');
+  document.getElementById('btnQtt').classList.toggle('active', v==='qtt');
+  document.getElementById('searchInput').placeholder = v==='mang' ? 'Tìm kiếm...' : 'Tìm quy trình...';
+  document.getElementById('searchInput').value = '';
+  renderSidebar();
+  showWelcome();
+  activeNvId = null; activeVitriId = null; activeMangId = null; activeQttId = null;
+}
+
+function showWelcome() {
+  document.getElementById('welcomeScreen').style.display = '';
+  document.getElementById('contentPane').classList.remove('active');
+  document.getElementById('swimlanePane').classList.remove('active');
+  document.getElementById('welcomeHint').textContent = currentView==='mang'
+    ? 'Chọn mảng, vị trí hoặc nghiệp vụ ở sidebar bên trái'
+    : 'Chọn quy trình ở sidebar bên trái';
+}
+
+// ═══════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════
 function renderSidebar() {
   const nav = document.getElementById('sidebarNav');
   nav.innerHTML = '';
+  if (currentView === 'mang') renderMangSidebar(nav);
+  else renderQttSidebar(nav);
+}
 
-  state.mangs.forEach(mang => {
-    const mangEl = document.createElement('div');
-    mangEl.className = 'mang-item';
-    mangEl.dataset.id = mang.id;
+function renderMangSidebar(nav) {
+  S.mangs.forEach(mang => {
+    const el = document.createElement('div');
+    el.className = 'mang-item' + (activeMangId===mang.id||activeVitriId&&S.vi_tris.find(v=>v.id===activeVitriId)?.mang_id===mang.id||activeNvId&&getVitriOfNv(activeNvId)?.mang_id===mang.id ? ' open' : '');
+    el.dataset.id = mang.id;
 
-    const vitriHtml = state.vi_tris.filter(v => v.mang_id === mang.id).map(vt => {
-      const nvHtml = state.nghiep_vus.filter(n => n.vi_tri_id === vt.id).map(nv => {
-        const starred = nv.quan_trong ? '<span class="nghiepvu-star">★</span>' : '';
-        return `<div class="nghiepvu-item ${activeNghiepvuId === nv.id ? 'active' : ''}"
-          data-id="${nv.id}" onclick="selectNghiepvu('${nv.id}')">
-          ${starred}<span>${nv.ten}</span>
-        </div>`;
-      }).join('');
-
-      return `<div class="vitri-item" data-id="${vt.id}">
-        <div class="vitri-header" onclick="toggleVitri(this)">
-          <span class="drag-handle">⠿</span>
+    const vtriHtml = S.vi_tris.filter(v=>v.mang_id===mang.id).map(vt => {
+      const nvHtml = S.nghiep_vus.filter(n=>n.vi_tri_id===vt.id).map(nv =>
+        `<div class="nv-item${activeNvId===nv.id?' active':''}" data-id="${nv.id}" onclick="clickNv('${nv.id}')">
+          ${nv.quan_trong?'<span class="nv-star">★</span>':''}
+          <span>${nv.ten}</span>
+        </div>`
+      ).join('');
+      const isVtOpen = activeVitriId===vt.id || (activeNvId && S.nghiep_vus.find(n=>n.id===activeNvId)?.vi_tri_id===vt.id);
+      return `<div class="vitri-item${isVtOpen?' open':''}" data-id="${vt.id}">
+        <div class="vitri-header${activeVitriId===vt.id?' selected':''}" onclick="clickVitri('${vt.id}')">
           <span class="vitri-name">${vt.ten}</span>
+          <button class="edit-inline-btn" onclick="event.stopPropagation();openEditVitri('${vt.id}')">✏</button>
           <span class="vitri-chevron">▶</span>
-          ${editMode ? `<span onclick="event.stopPropagation();openEditVitri('${vt.id}')" style="font-size:12px;color:var(--text-dim);padding:2px 4px;cursor:pointer;">✏</span>` : ''}
         </div>
         <div class="vitri-children">
           ${nvHtml}
-          ${editMode ? `<button class="add-btn-small" onclick="openAddNghiepvu('${vt.id}')">+ Thêm nghiệp vụ</button>` : ''}
+          <button class="add-btn-small" onclick="openAddNv('${vt.id}')">+ Thêm nghiệp vụ</button>
         </div>
       </div>`;
     }).join('');
 
-    mangEl.innerHTML = `
-      <div class="mang-header" onclick="toggleMang(this)">
-        <span class="drag-handle">⠿</span>
+    el.innerHTML = `
+      <div class="mang-header${activeMangId===mang.id?' selected':''}" onclick="clickMang('${mang.id}')">
         <div class="mang-dot" style="background:${mang.mau}"></div>
         <span class="mang-name">${mang.ten}</span>
+        <button class="edit-inline-btn" onclick="event.stopPropagation();openEditMang('${mang.id}')">✏</button>
         <span class="mang-chevron">▶</span>
-        ${editMode ? `<span onclick="event.stopPropagation();openEditMang('${mang.id}')" style="font-size:12px;color:var(--text-dim);padding:2px 4px;cursor:pointer;">✏</span>` : ''}
       </div>
       <div class="mang-children">
-        ${vitriHtml}
-        ${editMode ? `<button class="add-btn-small" onclick="openAddVitri('${mang.id}')">+ Thêm vị trí</button>` : ''}
+        ${vtriHtml}
+        <button class="add-btn-small" onclick="openAddVitri('${mang.id}')">+ Thêm vị trí</button>
       </div>`;
-    nav.appendChild(mangEl);
+    nav.appendChild(el);
   });
 
-  if (editMode) {
-    const addMangBtn = document.createElement('button');
-    addMangBtn.className = 'add-btn-small';
-    addMangBtn.style.display = 'block';
-    addMangBtn.textContent = '+ Thêm mảng';
-    addMangBtn.onclick = openAddMang;
-    nav.appendChild(addMangBtn);
+  const addMangBtn = document.createElement('button');
+  addMangBtn.className = 'add-btn-small';
+  addMangBtn.textContent = '+ Thêm mảng';
+  addMangBtn.onclick = openAddMang;
+  nav.appendChild(addMangBtn);
 
-    const peopleBtn = document.createElement('button');
-    peopleBtn.className = 'add-btn-small';
-    peopleBtn.style.display = 'block';
-    peopleBtn.textContent = '👥 People Directory';
-    peopleBtn.onclick = openPeopleModal;
-    nav.appendChild(peopleBtn);
-  }
-
-  // Restore open states
-  document.querySelectorAll('.mang-item').forEach(el => {
-    const id = el.dataset.id;
-    const hasActive = state.vi_tris.filter(v => v.mang_id === id).some(v =>
-      state.nghiep_vus.filter(n => n.vi_tri_id === v.id).some(n => n.id === activeNghiepvuId)
-    );
-    if (hasActive) {
-      el.classList.add('open');
-      el.querySelectorAll('.vitri-item').forEach(vEl => {
-        const nvActive = state.nghiep_vus.filter(n => n.vi_tri_id === vEl.dataset.id).some(n => n.id === activeNghiepvuId);
-        if (nvActive) vEl.classList.add('open');
-      });
-    }
-  });
+  const peopleBtn = document.createElement('button');
+  peopleBtn.className = 'add-btn-small';
+  peopleBtn.textContent = '👥 People Directory';
+  peopleBtn.onclick = openPeopleModal;
+  nav.appendChild(peopleBtn);
 }
 
-function toggleMang(header) { header.parentElement.classList.toggle('open'); }
-function toggleVitri(header) { header.parentElement.classList.toggle('open'); }
+function renderQttSidebar(nav) {
+  S.quy_trinh_tong_thes.forEach(qtt => {
+    const el = document.createElement('div');
+    el.className = `qtt-sidebar-item${activeQttId===qtt.id?' active':''}`;
+    el.dataset.id = qtt.id;
+    el.innerHTML = `<div class="qtt-sidebar-dot"></div><span>${qtt.ten}</span>`;
+    el.onclick = () => clickQtt(qtt.id);
+    nav.appendChild(el);
+  });
 
-function filterSidebar(q) {
+  const addBtn = document.createElement('button');
+  addBtn.className = 'add-btn-small';
+  addBtn.textContent = '+ Thêm quy trình';
+  addBtn.onclick = openAddQtt;
+  nav.appendChild(addBtn);
+}
+
+function handleSearch(q) {
   q = q.toLowerCase();
-  document.querySelectorAll('.nghiepvu-item').forEach(el => {
-    const match = !q || el.textContent.toLowerCase().includes(q);
-    el.style.display = match ? '' : 'none';
-    if (match && q) {
-      el.closest('.vitri-item')?.classList.add('open');
-      el.closest('.mang-item')?.classList.add('open');
-    }
-  });
+  if (currentView === 'mang') {
+    document.querySelectorAll('.nv-item').forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? '' : 'none';
+      if (match && q) {
+        el.closest('.vitri-item')?.classList.add('open');
+        el.closest('.mang-item')?.classList.add('open');
+      }
+    });
+  } else {
+    document.querySelectorAll('.qtt-sidebar-item').forEach(el => {
+      el.style.display = !q || el.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
 }
 
-// ═══════════════════════════════════════════
-// CONTENT RENDER
-// ═══════════════════════════════════════════
-function selectNghiepvu(nvId) {
-  activeNghiepvuId = nvId;
-  const nv = state.nghiep_vus.find(n => n.id === nvId);
-  if (!nv) return;
-  activeVitriId = nv.vi_tri_id;
-
-  document.querySelectorAll('.nghiepvu-item').forEach(el => el.classList.toggle('active', el.dataset.id === nvId));
-  setView('mang');
-  renderContent(nvId);
+function getVitriOfNv(nvId) {
+  const nv = S.nghiep_vus.find(n=>n.id===nvId);
+  return nv ? S.vi_tris.find(v=>v.id===nv.vi_tri_id) : null;
 }
 
-function renderContent(nvId) {
-  const nv = state.nghiep_vus.find(n => n.id === nvId);
-  if (!nv) return;
-  const vt = state.vi_tris.find(v => v.id === nv.vi_tri_id);
-  const mang = vt ? state.mangs.find(m => m.id === vt.mang_id) : null;
-  const steps = state.buoc_quy_trinhs.filter(b => b.nghiep_vu_id === nvId);
+// ═══════════════════════════════════
+// CLICK HANDLERS
+// ═══════════════════════════════════
+function clickMang(id) {
+  activeMangId = id; activeVitriId = null; activeNvId = null;
+  document.querySelectorAll('.mang-header').forEach(el=>el.classList.remove('selected'));
+  document.querySelector(`.mang-item[data-id="${id}"] > .mang-header`)?.classList.add('selected');
+  document.querySelector(`.mang-item[data-id="${id}"]`)?.classList.toggle('open');
+  renderMangDetail(id);
+}
 
-  // Vị trí info
-  let trachnhiem = [];
-  let kpi = [];
-  try { trachnhiem = JSON.parse(vt?.trach_nhiem || '[]'); } catch(e){}
-  try { kpi = JSON.parse(vt?.kpi || '[]'); } catch(e){}
+function clickVitri(id) {
+  const vt = S.vi_tris.find(v=>v.id===id);
+  activeMangId = vt?.mang_id; activeVitriId = id; activeNvId = null;
+  document.querySelectorAll('.vitri-header').forEach(el=>el.classList.remove('selected'));
+  document.querySelector(`.vitri-item[data-id="${id}"] > .vitri-header`)?.classList.add('selected');
+  document.querySelector(`.vitri-item[data-id="${id}"]`)?.classList.toggle('open');
+  renderVitriDetail(id);
+}
 
-  const vitriInfoHtml = vt ? `
+function clickNv(id) {
+  const nv = S.nghiep_vus.find(n=>n.id===id);
+  const vt = nv ? S.vi_tris.find(v=>v.id===nv.vi_tri_id) : null;
+  activeNvId = id; activeVitriId = vt?.id; activeMangId = vt?.mang_id;
+  document.querySelectorAll('.nv-item').forEach(el=>el.classList.toggle('active', el.dataset.id===id));
+  renderNvDetail(id);
+}
+
+function clickQtt(id) {
+  activeQttId = id;
+  document.querySelectorAll('.qtt-sidebar-item').forEach(el=>el.classList.toggle('active', el.dataset.id===id));
+  renderQttDetail(id);
+}
+
+// ═══════════════════════════════════
+// RENDER: MẢNG DETAIL
+// ═══════════════════════════════════
+function renderMangDetail(mangId) {
+  const mang = S.mangs.find(m=>m.id===mangId);
+  if (!mang) return;
+  const vitris = S.vi_tris.filter(v=>v.mang_id===mangId);
+
+  const cardsHtml = vitris.map(vt => {
+    const nvCount = S.nghiep_vus.filter(n=>n.vi_tri_id===vt.id).length;
+    return `<div class="vitri-card" onclick="clickVitri('${vt.id}')">
+      <div class="vitri-card-name">${vt.ten}</div>
+      ${vt.mo_ta_vai_tro ? `<div class="vitri-card-desc">${vt.mo_ta_vai_tro}</div>` : ''}
+      <div class="vitri-card-count">${nvCount} nghiệp vụ</div>
+    </div>`;
+  }).join('');
+
+  const pane = document.getElementById('contentPane');
+  pane.innerHTML = `
+    <div class="breadcrumb"><span style="color:var(--text)">${mang.ten}</span></div>
+    <div class="mang-view-title">
+      <div class="mang-dot" style="background:${mang.mau};width:12px;height:12px;border-radius:50%;"></div>
+      ${mang.ten}
+      ${editMode ? `<button class="btn btn-ghost" style="font-size:12px;padding:5px 12px;" onclick="openEditMang('${mang.id}')">✏ Chỉnh sửa</button>` : ''}
+    </div>
+    <p class="mang-view-subtitle">${vitris.length} vị trí</p>
+    <div class="vitri-cards">${cardsHtml}</div>
+    ${editMode ? `<button class="add-step-btn" style="margin-top:16px;" onclick="openAddVitri('${mang.id}')">+ Thêm vị trí</button>` : ''}
+  `;
+  showContent();
+}
+
+// ═══════════════════════════════════
+// RENDER: VỊ TRÍ DETAIL
+// ═══════════════════════════════════
+function renderVitriDetail(vtId) {
+  const vt = S.vi_tris.find(v=>v.id===vtId);
+  if (!vt) return;
+  const mang = S.mangs.find(m=>m.id===vt.mang_id);
+  const nvs = S.nghiep_vus.filter(n=>n.vi_tri_id===vtId);
+  let tn=[]; let kp=[];
+  try{tn=JSON.parse(vt.trach_nhiem||'[]');}catch(e){}
+  try{kp=JSON.parse(vt.kpi||'[]');}catch(e){}
+
+  const nvListHtml = nvs.map(nv =>
+    `<div class="nv-list-card" onclick="clickNv('${nv.id}')">
+      ${nv.quan_trong?'<span class="nv-list-card-star">★</span>':''}
+      <span class="nv-list-card-name">${nv.ten}</span>
+      ${nv.mo_ta?`<span class="nv-list-card-desc">${nv.mo_ta}</span>`:''}
+      <span class="nv-list-card-arrow">→</span>
+    </div>`
+  ).join('');
+
+  const pane = document.getElementById('contentPane');
+  pane.innerHTML = `
+    <div class="breadcrumb">
+      <span class="bc-link" onclick="clickMang('${mang?.id}')">${mang?.ten||''}</span>
+      <span class="sep">›</span><span style="color:var(--text)">${vt.ten}</span>
+    </div>
     <div class="vitri-info-card">
       <h1>${vt.ten}</h1>
-      ${vt.mo_ta_vai_tro ? `<p class="role-desc">${vt.mo_ta_vai_tro}</p>` : ''}
+      ${vt.mo_ta_vai_tro?`<p class="role-desc">${vt.mo_ta_vai_tro}</p>`:''}
       <div class="vitri-info-grid">
         <div class="info-block">
           <h4>Trách nhiệm chính</h4>
-          <ul class="info-list">
-            ${trachnhiem.map(t => `<li>${t}</li>`).join('') || '<li style="color:var(--text-dim)">Chưa có</li>'}
-          </ul>
+          <ul class="info-list">${tn.map(t=>`<li>${t}</li>`).join('')||'<li style="color:var(--text-dim)">Chưa có</li>'}</ul>
         </div>
         <div class="info-block">
           <h4>KPI cơ bản</h4>
-          <ul class="info-list">
-            ${kpi.map(k => `<li>${k}</li>`).join('') || '<li style="color:var(--text-dim)">Chưa có</li>'}
-          </ul>
+          <ul class="info-list">${kp.map(k=>`<li>${k}</li>`).join('')||'<li style="color:var(--text-dim)">Chưa có</li>'}</ul>
         </div>
       </div>
-      ${editMode ? `<button class="btn btn-ghost" style="margin-top:16px;font-size:12px;" onclick="openEditVitri('${vt.id}')">✏ Chỉnh sửa thông tin vị trí</button>` : ''}
-    </div>` : '';
+      <button class="vitri-edit-btn" onclick="openEditVitri('${vt.id}')">✏ Chỉnh sửa thông tin vị trí</button>
+    </div>
+    <div class="nv-section-title">Nghiệp vụ (${nvs.length})</div>
+    <div class="nv-list-cards">${nvListHtml}</div>
+    ${editMode?`<button class="add-step-btn" style="margin-top:12px;" onclick="openAddNv('${vt.id}')">+ Thêm nghiệp vụ</button>`:''}
+  `;
+  showContent();
+}
 
-  // Steps
-  const stepsHtml = steps.map((step, i) => {
-    let tags = [];
-    try { tags = JSON.parse(step.tags || '[]'); } catch(e){}
-    const tagsHtml = tags.length ? `<div class="step-tags">${tags.map(t => `<span class="step-tag">${t}</span>`).join('')}</div>` : '';
-    const noteHtml = step.critical_note ? `<div class="step-card-note">${step.critical_note}</div>` : '';
-    const descHtml = renderMentions(step.mo_ta || '');
+// ═══════════════════════════════════
+// RENDER: NGHIỆP VỤ DETAIL
+// ═══════════════════════════════════
+function renderNvDetail(nvId) {
+  const nv = S.nghiep_vus.find(n=>n.id===nvId);
+  if (!nv) return;
+  const vt = S.vi_tris.find(v=>v.id===nv.vi_tri_id);
+  const mang = vt ? S.mangs.find(m=>m.id===vt.mang_id) : null;
+  const steps = S.buoc_quy_trinhs.filter(b=>b.nghiep_vu_id===nvId);
 
-    return `<div class="step-row" draggable="${editMode}" data-id="${step.id}"
-      ondragstart="dragStart(event,'step')" ondragover="dragOver(event)" ondrop="dropStep(event,'${nvId}')">
-      <div class="step-num" style="border-color:${mang?.mau||'var(--border)'}; color:${mang?.mau||'var(--text-muted)'}">${String(i+1).padStart(2,'0')}</div>
+  const stepsHtml = steps.map((s,i) => {
+    let tags=[]; try{tags=JSON.parse(s.tags||'[]');}catch(e){}
+    return `<div class="step-row" draggable="${editMode}" data-id="${s.id}"
+      ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="dropStep(event,'${nvId}')">
+      <div class="step-num" style="border-color:${mang?.mau||'var(--border)'};color:${mang?.mau||'var(--text-muted)'}">${String(i+1).padStart(2,'0')}</div>
       <div class="step-card">
-        <div class="step-card-title">${step.tieu_de}</div>
-        <div class="step-card-desc">${descHtml}</div>
-        ${noteHtml}${tagsHtml}
+        <div class="step-card-title">${s.tieu_de}</div>
+        <div class="step-card-desc">${renderMentions(s.mo_ta||'')}</div>
+        ${s.critical_note?`<div class="step-card-note">${s.critical_note}</div>`:''}
+        ${tags.length?`<div class="step-tags">${tags.map(t=>`<span class="step-tag">${t}</span>`).join('')}</div>`:''}
       </div>
       <div class="step-edit-controls">
-        <button class="step-edit-btn" onclick="openEditStep('${step.id}')">✏</button>
-        <button class="step-edit-btn delete" onclick="confirmDeleteStep('${step.id}')">✕</button>
+        <button class="step-edit-btn" onclick="openEditStep('${s.id}')">✏</button>
+        <button class="step-edit-btn delete" onclick="confirmDeleteStep('${s.id}')">✕</button>
       </div>
     </div>`;
   }).join('');
@@ -922,660 +811,527 @@ function renderContent(nvId) {
   const pane = document.getElementById('contentPane');
   pane.innerHTML = `
     <div class="breadcrumb">
-      <span>${mang?.ten||''}</span><span class="sep">›</span>
-      <span>${vt?.ten||''}</span><span class="sep">›</span>
-      <span>${nv.ten}</span>
+      <span class="bc-link" onclick="clickMang('${mang?.id}')">${mang?.ten||''}</span>
+      <span class="sep">›</span>
+      <span class="bc-link" onclick="clickVitri('${vt?.id}')">${vt?.ten||''}</span>
+      <span class="sep">›</span>
+      <span style="color:var(--text)">${nv.ten}</span>
     </div>
-    ${vitriInfoHtml}
-    <div class="nghiepvu-title-row">
-      <h2 class="nghiepvu-title">${nv.ten}</h2>
-      <button class="star-btn ${nv.quan_trong ? 'starred' : ''}" onclick="toggleStar('${nv.id}')" title="Đánh dấu quan trọng">★</button>
+    <div class="nv-header-row">
+      <h2 class="nv-title">${nv.ten}</h2>
+      <div class="nv-actions">
+        <button class="nv-action-btn" onclick="openEditNv('${nv.id}')">✏ Sửa</button>
+        <button class="nv-action-btn danger" onclick="confirmDeleteNv('${nv.id}')">🗑 Xoá</button>
+      </div>
+      <button class="star-btn ${nv.quan_trong?'starred':''}" onclick="toggleStar('${nv.id}')">★</button>
     </div>
-    ${nv.mo_ta ? `<p class="nghiepvu-subtitle">${nv.mo_ta}</p>` : '<div style="margin-bottom:24px"></div>'}
+    ${nv.mo_ta?`<p class="nv-subtitle">${nv.mo_ta}</p>`:'<div style="margin-bottom:20px"></div>'}
     <div class="steps-list" id="stepsList">${stepsHtml}</div>
     <button class="add-step-btn" onclick="openAddStep('${nv.id}')">+ Thêm bước quy trình</button>
   `;
-
-  pane.classList.add('active');
-  document.getElementById('welcomeScreen').style.display = 'none';
-  document.getElementById('mainArea').scrollTop = 0;
-
-  if (editMode) pane.querySelectorAll('.step-edit-controls').forEach(el => el.style.display = 'flex');
+  showContent();
+  if (editMode) {
+    pane.querySelectorAll('.step-edit-controls').forEach(el=>el.style.display='flex');
+    pane.querySelectorAll('.nv-action-btn').forEach(el=>el.style.display='block');
+  }
 }
 
 function renderMentions(text) {
   return text.replace(/@(\w+)/g, (match, role) => {
-    const person = state.people.find(p => p.vai_tro === role);
-    if (person) return `<span class="mention-highlight">@${role} <span class="mention-name">(${person.ten_hien_thi})</span></span>`;
-    return `<span class="mention-highlight">@${role}</span>`;
+    const p = S.people.find(p=>p.vai_tro===role);
+    return p
+      ? `<span class="mention-highlight">@${role} <span class="mention-name">(${p.ten_hien_thi})</span></span>`
+      : `<span class="mention-highlight">@${role}</span>`;
   });
 }
 
-// ═══════════════════════════════════════════
-// STAR
-// ═══════════════════════════════════════════
-async function toggleStar(nvId) {
-  const nv = state.nghiep_vus.find(n => n.id === nvId);
-  if (!nv) return;
-  await db.from('nghiep_vus').update({ quan_trong: !nv.quan_trong }).eq('id', nvId);
+function showContent() {
+  document.getElementById('welcomeScreen').style.display = 'none';
+  document.getElementById('contentPane').classList.add('active');
+  document.getElementById('swimlanePane').classList.remove('active');
+  document.getElementById('mainArea').scrollTop = 0;
 }
 
-// ═══════════════════════════════════════════
-// SWIMLANE
-// ═══════════════════════════════════════════
-function renderSwimlanePanes() {
-  const list = document.getElementById('qttList');
-  list.innerHTML = '';
+// ═══════════════════════════════════
+// RENDER: QTT SWIMLANE
+// ═══════════════════════════════════
+function renderQttDetail(qttId) {
+  const qtt = S.quy_trinh_tong_thes.find(q=>q.id===qttId);
+  if (!qtt) return;
 
-  state.quy_trinh_tong_thes.forEach(qtt => {
-    const qttNvLinks = state.qtt_nghiep_vus.filter(q => q.quy_trinh_id === qtt.id);
-    const nvIds = qttNvLinks.sort((a,b) => a.thu_tu - b.thu_tu).map(q => q.nghiep_vu_id);
-    const nvList = nvIds.map(id => state.nghiep_vus.find(n => n.id === id)).filter(Boolean);
+  const links = S.qtt_nghiep_vus.filter(q=>q.quy_trinh_id===qttId).sort((a,b)=>a.thu_tu-b.thu_tu);
+  const nvList = links.map(l=>S.nghiep_vus.find(n=>n.id===l.nghiep_vu_id)).filter(Boolean);
 
-    // Group by vị trí
-    const vitriMap = {};
-    nvList.forEach((nv, idx) => {
-      const vt = state.vi_tris.find(v => v.id === nv.vi_tri_id);
-      const mang = vt ? state.mangs.find(m => m.id === vt.mang_id) : null;
-      const vtKey = vt?.id || 'unknown';
-      if (!vitriMap[vtKey]) vitriMap[vtKey] = { vt, mang, nvs: [] };
-      vitriMap[vtKey].nvs.push({ nv, idx });
-    });
+  // Group by vị trí (preserve order of first appearance)
+  const vitriOrder = [];
+  const vitriMap = {};
+  nvList.forEach((nv, idx) => {
+    const vtKey = nv.vi_tri_id;
+    if (!vitriMap[vtKey]) { vitriMap[vtKey] = []; vitriOrder.push(vtKey); }
+    vitriMap[vtKey].push({ nv, globalIdx: idx });
+  });
 
-    const vitriKeys = Object.keys(vitriMap);
+  const maxRows = Math.max(0, ...vitriOrder.map(k=>vitriMap[k].length));
 
-    // Build table
-    let headerRow = '<tr>';
-    vitriKeys.forEach(k => {
-      const { vt, mang } = vitriMap[k];
-      headerRow += `<th class="lane-header" style="color:${mang?.mau||'inherit'}">${vt?.ten||'?'}<br><span style="font-size:10px;font-weight:400;color:var(--text-dim)">${mang?.ten||''}</span></th>`;
-    });
-    headerRow += '</tr>';
+  let theadHtml = '<tr>';
+  vitriOrder.forEach(vtId => {
+    const vt = S.vi_tris.find(v=>v.id===vtId);
+    const mang = vt ? S.mangs.find(m=>m.id===vt.mang_id) : null;
+    theadHtml += `<th class="lane-header-cell" style="color:${mang?.mau||'inherit'}">
+      ${vt?.ten||'?'}
+      <div class="lane-header-dept">${mang?.ten||''}</div>
+    </th>`;
+  });
+  theadHtml += '</tr>';
 
-    const maxRows = Math.max(...vitriKeys.map(k => vitriMap[k].nvs.length));
-    let bodyRows = '';
-    for (let r = 0; r < maxRows; r++) {
-      bodyRows += '<tr>';
-      vitriKeys.forEach(k => {
-        const entry = vitriMap[k].nvs[r];
-        if (entry) {
-          const steps = state.buoc_quy_trinhs.filter(b => b.nghiep_vu_id === entry.nv.id);
-          bodyRows += `<td class="lane-cell">
-            <div class="lane-step-num">${entry.idx + 1}</div>
-            <div class="lane-step-card">
-              <div class="lane-step-title">${entry.nv.ten}</div>
-              <div class="lane-step-desc">${entry.nv.mo_ta || ''}</div>
+  let tbodyHtml = '';
+  for (let r=0; r<maxRows; r++) {
+    tbodyHtml += '<tr>';
+    vitriOrder.forEach(vtId => {
+      const entry = vitriMap[vtId][r];
+      if (entry) {
+        const mang = S.mangs.find(m=>m.id===S.vi_tris.find(v=>v.id===vtId)?.mang_id);
+        const steps = S.buoc_quy_trinhs.filter(b=>b.nghiep_vu_id===entry.nv.id);
+        const stepsHtml = steps.map((s,si) => {
+          let tags=[]; try{tags=JSON.parse(s.tags||'[]');}catch(e){}
+          return `<div class="lane-step-item">
+            <span class="lane-step-num">${String(si+1).padStart(2,'0')}</span>
+            <div class="lane-step-content">
+              <div class="lane-step-title">${s.tieu_de}</div>
+              ${s.mo_ta?`<div class="lane-step-desc">${renderMentions(s.mo_ta)}</div>`:''}
+              ${s.critical_note?`<div class="lane-step-note">${s.critical_note}</div>`:''}
+              ${tags.length?`<div class="step-tags" style="margin-top:4px">${tags.map(t=>`<span class="step-tag">${t}</span>`).join('')}</div>`:''}
             </div>
-            ${steps.slice(0,2).map(s => `<div class="lane-step-card" style="border-left:3px solid var(--border2)">
-              <div class="lane-step-title" style="font-size:12px">${s.tieu_de}</div>
-            </div>`).join('')}
-            ${steps.length > 2 ? `<div style="font-size:11px;color:var(--text-dim);text-align:center;">+${steps.length-2} bước nữa</div>` : ''}
-          </td>`;
-        } else {
-          bodyRows += '<td class="lane-cell" style="background:var(--surface2)"></td>';
-        }
-      });
-      bodyRows += '</tr>';
-    }
+          </div>`;
+        }).join('');
 
-    const card = document.createElement('div');
-    card.className = 'qtt-card';
-    card.innerHTML = `
-      <div class="qtt-card-header">
-        <div>
-          <h3>${qtt.ten}</h3>
-          ${qtt.mo_ta ? `<p>${qtt.mo_ta}</p>` : ''}
-        </div>
-        ${editMode ? `<button class="btn btn-ghost" style="font-size:12px;" onclick="openEditQtt('${qtt.id}')">✏ Chỉnh sửa</button>` : ''}
+        tbodyHtml += `<td class="lane-body-cell">
+          <div class="lane-nv-block">
+            <div class="lane-nv-title">
+              <div class="lane-nv-idx" style="background:${mang?.mau||'#888'}">${entry.globalIdx+1}</div>
+              ${entry.nv.ten}
+            </div>
+            ${stepsHtml}
+          </div>
+        </td>`;
+      } else {
+        tbodyHtml += '<td class="lane-body-cell empty"></td>';
+      }
+    });
+    tbodyHtml += '</tr>';
+  }
+
+  const pane = document.getElementById('swimlanePane');
+  pane.innerHTML = `
+    <div class="qtt-detail-header">
+      <div style="flex:1">
+        <div class="qtt-detail-title">${qtt.ten}</div>
+        ${qtt.mo_ta?`<div class="qtt-detail-desc">${qtt.mo_ta}</div>`:''}
       </div>
-      <div class="swimlane-container">
-        <table class="swimlane-table">
-          <thead>${headerRow}</thead>
-          <tbody>${bodyRows}</tbody>
-        </table>
-      </div>`;
-    list.appendChild(card);
-  });
+      <button class="qtt-edit-btn-header" onclick="openEditQtt('${qtt.id}')">✏ Chỉnh sửa</button>
+    </div>
+    ${nvList.length>0
+      ? `<div class="swimlane-container"><table class="swimlane-table"><thead>${theadHtml}</thead><tbody>${tbodyHtml}</tbody></table></div>`
+      : `<div class="swimlane-welcome"><p>Chưa có nghiệp vụ nào trong quy trình này.<br>Bật Edit mode để thêm.</p></div>`
+    }
+  `;
 
-  const editArea = document.getElementById('qttEditArea');
-  if (editMode) { editArea.style.display = 'block'; }
-  else { editArea.style.display = 'none'; }
+  document.getElementById('welcomeScreen').style.display = 'none';
+  document.getElementById('contentPane').classList.remove('active');
+  pane.classList.add('active');
+  document.getElementById('mainArea').scrollTop = 0;
 
-  if (state.quy_trinh_tong_thes.length === 0 && !editMode) {
-    list.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--text-dim)"><p>Chưa có quy trình tổng thể nào</p><p style="font-size:12px;margin-top:8px;">Bật Edit mode để tạo quy trình</p></div>';
-  }
+  if (editMode) pane.querySelectorAll('.qtt-edit-btn-header').forEach(el=>el.style.display='block');
 }
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
+// STAR
+// ═══════════════════════════════════
+async function toggleStar(nvId) {
+  const nv = S.nghiep_vus.find(n=>n.id===nvId);
+  if (!nv) return;
+  await db.from('nghiep_vus').update({quan_trong:!nv.quan_trong}).eq('id',nvId);
+}
+
+// ═══════════════════════════════════
 // EDIT MODE
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 function handleEditToggle() {
-  if (editMode) {
-    exitEditMode();
-  } else {
-    openPasscodeModal();
-  }
+  editMode ? exitEditMode() : openModal('passcodeOverlay');
 }
-
-function exitEditMode() {
-  editMode = false;
-  document.body.classList.remove('edit-mode');
-  document.getElementById('editBadge').classList.remove('show');
-  document.getElementById('editToggleBtn').classList.remove('active');
-  document.getElementById('editBtnText').textContent = 'Chỉnh sửa';
-  document.getElementById('editBtnIcon').textContent = '✏️';
-  renderSidebar();
-  if (activeNghiepvuId) renderContent(activeNghiepvuId);
-  if (currentView === 'qtt') renderSwimlanePanes();
-  showToast('Đã thoát chế độ chỉnh sửa');
-}
-
 function enterEditMode() {
   editMode = true;
   document.body.classList.add('edit-mode');
   document.getElementById('editBadge').classList.add('show');
-  document.getElementById('editToggleBtn').classList.add('active');
+  document.getElementById('editBtn').classList.add('active');
   document.getElementById('editBtnText').textContent = 'Thoát Edit';
   document.getElementById('editBtnIcon').textContent = '✓';
-  renderSidebar();
-  if (activeNghiepvuId) renderContent(activeNghiepvuId);
-  if (currentView === 'qtt') renderSwimlanePanes();
+  document.getElementById('backupBtn').classList.add('show');
+  renderSidebar(); refreshMainPane();
   showToast('Đã vào chế độ chỉnh sửa');
 }
+function exitEditMode() {
+  editMode = false;
+  document.body.classList.remove('edit-mode');
+  document.getElementById('editBadge').classList.remove('show');
+  document.getElementById('editBtn').classList.remove('active');
+  document.getElementById('editBtnText').textContent = 'Chỉnh sửa';
+  document.getElementById('editBtnIcon').textContent = '✏️';
+  document.getElementById('backupBtn').classList.remove('show');
+  renderSidebar(); refreshMainPane();
+  showToast('Đã thoát chế độ chỉnh sửa');
+}
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 // PASSCODE
-// ═══════════════════════════════════════════
-function openPasscodeModal() {
-  document.getElementById('passcodeOverlay').classList.add('show');
-  document.getElementById('passcodeInput').value = '';
+// ═══════════════════════════════════
+function handlePasscodeInput(v) {
+  for(let i=0;i<10;i++) document.getElementById('d'+i)?.classList.toggle('filled',i<v.length);
   document.getElementById('passcodeError').classList.remove('show');
-  updateDots('');
-  setTimeout(() => document.getElementById('passcodeInput').focus(), 100);
-}
-function closePasscodeModal() {
-  document.getElementById('passcodeOverlay').classList.remove('show');
-}
-function handlePasscode(val) {
-  updateDots(val);
-  document.getElementById('passcodeError').classList.remove('show');
-}
-function updateDots(val) {
-  for (let i = 0; i < 10; i++) {
-    const dot = document.getElementById('dot' + i);
-    if (dot) dot.classList.toggle('filled', i < val.length);
-  }
 }
 function submitPasscode() {
-  const val = document.getElementById('passcodeInput').value;
-  if (val === PASSCODE) {
-    closePasscodeModal();
-    enterEditMode();
-  } else {
-    document.getElementById('passcodeError').classList.add('show');
-    document.getElementById('passcodeInput').value = '';
-    updateDots('');
-  }
+  const v = document.getElementById('passcodeInput').value;
+  if (v===PASSCODE) { closeModal('passcodeOverlay'); enterEditMode(); }
+  else { document.getElementById('passcodeError').classList.add('show'); document.getElementById('passcodeInput').value=''; handlePasscodeInput(''); }
 }
-document.getElementById('passcodeInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitPasscode(); });
+document.getElementById('passcodeInput').addEventListener('keydown',e=>{ if(e.key==='Enter') submitPasscode(); });
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 // MẢNG MODAL
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 function openAddMang() {
-  editingMangId = null;
-  selectedColor = COLORS[0];
-  document.getElementById('mangModalTitle').textContent = 'Thêm Mảng';
-  document.getElementById('mangTen').value = '';
-  document.getElementById('mangDeleteBtn').style.display = 'none';
-  renderColorSwatches();
-  document.getElementById('mangModal').classList.add('show');
+  eM = {}; selectedColor=COLORS[0];
+  document.getElementById('mangModalTitle').textContent='Thêm Mảng';
+  document.getElementById('mangTen').value='';
+  document.getElementById('mangDeleteBtn').style.display='none';
+  renderSwatches(); openModal('mangModal');
 }
 function openEditMang(id) {
-  editingMangId = id;
-  const mang = state.mangs.find(m => m.id === id);
-  if (!mang) return;
-  selectedColor = mang.mau;
-  document.getElementById('mangModalTitle').textContent = 'Chỉnh sửa Mảng';
-  document.getElementById('mangTen').value = mang.ten;
-  document.getElementById('mangDeleteBtn').style.display = 'block';
-  renderColorSwatches();
-  document.getElementById('mangModal').classList.add('show');
+  const m=S.mangs.find(m=>m.id===id); if(!m) return;
+  eM={mangId:id}; selectedColor=m.mau;
+  document.getElementById('mangModalTitle').textContent='Chỉnh sửa Mảng';
+  document.getElementById('mangTen').value=m.ten;
+  document.getElementById('mangDeleteBtn').style.display='block';
+  renderSwatches(); openModal('mangModal');
 }
-function closeMangModal() { document.getElementById('mangModal').classList.remove('show'); }
-function renderColorSwatches() {
-  document.getElementById('colorSwatches').innerHTML = COLORS.map(c =>
-    `<div class="color-swatch ${selectedColor===c?'selected':''}" style="background:${c}" onclick="selectColor('${c}')"></div>`
+function renderSwatches() {
+  document.getElementById('colorSwatches').innerHTML=COLORS.map(c=>
+    `<div class="color-swatch${selectedColor===c?' selected':''}" style="background:${c}" onclick="selectedColor='${c}';renderSwatches()"></div>`
   ).join('');
 }
-function selectColor(c) { selectedColor = c; renderColorSwatches(); }
 async function saveMang() {
-  const ten = document.getElementById('mangTen').value.trim();
-  if (!ten) return showToast('Vui lòng nhập tên mảng');
-  if (editingMangId) {
-    await db.from('mangs').update({ ten, mau: selectedColor }).eq('id', editingMangId);
-  } else {
-    const maxOrder = Math.max(0, ...state.mangs.map(m => m.thu_tu));
-    await db.from('mangs').insert({ ten, mau: selectedColor, thu_tu: maxOrder + 1 });
-  }
-  closeMangModal();
-  showToast('Đã lưu');
+  const ten=document.getElementById('mangTen').value.trim();
+  if(!ten) return showToast('Vui lòng nhập tên mảng');
+  if(eM.mangId) await db.from('mangs').update({ten,mau:selectedColor}).eq('id',eM.mangId);
+  else { const mo=Math.max(0,...S.mangs.map(m=>m.thu_tu)); await db.from('mangs').insert({ten,mau:selectedColor,thu_tu:mo+1}); }
+  closeModal('mangModal'); showToast('Đã lưu');
 }
 async function deleteMang() {
-  if (!editingMangId) return;
-  if (!confirm('Xoá mảng này? Toàn bộ vị trí và nghiệp vụ bên trong sẽ bị xoá.')) return;
-  await db.from('mangs').delete().eq('id', editingMangId);
-  closeMangModal();
-  activeNghiepvuId = null;
-  showToast('Đã xoá');
+  if(!eM.mangId||!confirm('Xoá mảng? Toàn bộ vị trí và nghiệp vụ bên trong sẽ bị xoá.')) return;
+  await db.from('mangs').delete().eq('id',eM.mangId);
+  closeModal('mangModal'); activeMangId=null; showToast('Đã xoá');
 }
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 // VỊ TRÍ MODAL
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 function openAddVitri(mangId) {
-  editingVitriId = null;
-  currentMangId = mangId;
-  document.getElementById('vitriModalTitle').textContent = 'Thêm Vị Trí';
-  document.getElementById('vitriTen').value = '';
-  document.getElementById('vitriMoTa').value = '';
-  document.getElementById('vitriTrachNhiem').value = '';
-  document.getElementById('vitriKpi').value = '';
-  document.getElementById('vitriDeleteBtn').style.display = 'none';
-  document.getElementById('vitriModal').classList.add('show');
+  eM={mangId}; ['vitriTen','vitriMoTa','vitriTrachNhiem','vitriKpi'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('vitriModalTitle').textContent='Thêm Vị Trí';
+  document.getElementById('vitriDeleteBtn').style.display='none';
+  openModal('vitriModal');
 }
 function openEditVitri(id) {
-  editingVitriId = id;
-  const vt = state.vi_tris.find(v => v.id === id);
-  if (!vt) return;
-  document.getElementById('vitriModalTitle').textContent = 'Chỉnh sửa Vị Trí';
-  document.getElementById('vitriTen').value = vt.ten;
-  document.getElementById('vitriMoTa').value = vt.mo_ta_vai_tro || '';
-  let tn = []; try { tn = JSON.parse(vt.trach_nhiem || '[]'); } catch(e){}
-  let kp = []; try { kp = JSON.parse(vt.kpi || '[]'); } catch(e){}
-  document.getElementById('vitriTrachNhiem').value = tn.join('\n');
-  document.getElementById('vitriKpi').value = kp.join('\n');
-  document.getElementById('vitriDeleteBtn').style.display = 'block';
-  document.getElementById('vitriModal').classList.add('show');
+  const vt=S.vi_tris.find(v=>v.id===id); if(!vt) return;
+  eM={vitriId:id};
+  document.getElementById('vitriModalTitle').textContent='Chỉnh sửa Vị Trí';
+  document.getElementById('vitriTen').value=vt.ten;
+  document.getElementById('vitriMoTa').value=vt.mo_ta_vai_tro||'';
+  let tn=[],kp=[]; try{tn=JSON.parse(vt.trach_nhiem||'[]');}catch(e){} try{kp=JSON.parse(vt.kpi||'[]');}catch(e){}
+  document.getElementById('vitriTrachNhiem').value=tn.join('\n');
+  document.getElementById('vitriKpi').value=kp.join('\n');
+  document.getElementById('vitriDeleteBtn').style.display='block';
+  openModal('vitriModal');
 }
-function closeVitriModal() { document.getElementById('vitriModal').classList.remove('show'); }
 async function saveVitri() {
-  const ten = document.getElementById('vitriTen').value.trim();
-  if (!ten) return showToast('Vui lòng nhập tên vị trí');
-  const mo_ta_vai_tro = document.getElementById('vitriMoTa').value.trim();
-  const trach_nhiem = JSON.stringify(document.getElementById('vitriTrachNhiem').value.split('\n').filter(Boolean));
-  const kpi = JSON.stringify(document.getElementById('vitriKpi').value.split('\n').filter(Boolean));
-  if (editingVitriId) {
-    await db.from('vi_tris').update({ ten, mo_ta_vai_tro, trach_nhiem, kpi }).eq('id', editingVitriId);
-  } else {
-    const maxOrder = Math.max(0, ...state.vi_tris.filter(v => v.mang_id === currentMangId).map(v => v.thu_tu));
-    await db.from('vi_tris').insert({ ten, mo_ta_vai_tro, trach_nhiem, kpi, mang_id: currentMangId, thu_tu: maxOrder + 1 });
-  }
-  closeVitriModal();
-  showToast('Đã lưu');
+  const ten=document.getElementById('vitriTen').value.trim();
+  if(!ten) return showToast('Vui lòng nhập tên vị trí');
+  const mo_ta_vai_tro=document.getElementById('vitriMoTa').value.trim();
+  const trach_nhiem=JSON.stringify(document.getElementById('vitriTrachNhiem').value.split('\n').filter(Boolean));
+  const kpi=JSON.stringify(document.getElementById('vitriKpi').value.split('\n').filter(Boolean));
+  if(eM.vitriId) await db.from('vi_tris').update({ten,mo_ta_vai_tro,trach_nhiem,kpi}).eq('id',eM.vitriId);
+  else { const mo=Math.max(0,...S.vi_tris.filter(v=>v.mang_id===eM.mangId).map(v=>v.thu_tu)); await db.from('vi_tris').insert({ten,mo_ta_vai_tro,trach_nhiem,kpi,mang_id:eM.mangId,thu_tu:mo+1}); }
+  closeModal('vitriModal'); showToast('Đã lưu');
 }
 async function deleteVitri() {
-  if (!editingVitriId) return;
-  if (!confirm('Xoá vị trí này? Toàn bộ nghiệp vụ bên trong sẽ bị xoá.')) return;
-  await db.from('vi_tris').delete().eq('id', editingVitriId);
-  closeVitriModal();
-  if (activeVitriId === editingVitriId) activeNghiepvuId = null;
-  showToast('Đã xoá');
+  if(!eM.vitriId||!confirm('Xoá vị trí? Toàn bộ nghiệp vụ sẽ bị xoá.')) return;
+  await db.from('vi_tris').delete().eq('id',eM.vitriId);
+  closeModal('vitriModal'); if(activeVitriId===eM.vitriId){activeVitriId=null;activeNvId=null;showWelcome();} showToast('Đã xoá');
 }
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 // NGHIỆP VỤ MODAL
-// ═══════════════════════════════════════════
-function openAddNghiepvu(vitriId) {
-  editingNghiepvuId = null;
-  currentVitriId = vitriId;
-  document.getElementById('nghiepvuModalTitle').textContent = 'Thêm Nghiệp Vụ';
-  document.getElementById('nghiepvuTen').value = '';
-  document.getElementById('nghiepvuMoTa').value = '';
-  document.getElementById('nghiepvuDeleteBtn').style.display = 'none';
-  document.getElementById('nghiepvuModal').classList.add('show');
+// ═══════════════════════════════════
+function openAddNv(vitriId) {
+  eM={vitriId}; ['nvTen','nvMoTa'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('nvModalTitle').textContent='Thêm Nghiệp Vụ';
+  document.getElementById('nvDeleteBtn').style.display='none';
+  openModal('nghiepvuModal');
 }
-function openEditNghiepvu(id) {
-  editingNghiepvuId = id;
-  const nv = state.nghiep_vus.find(n => n.id === id);
-  if (!nv) return;
-  document.getElementById('nghiepvuModalTitle').textContent = 'Chỉnh sửa Nghiệp Vụ';
-  document.getElementById('nghiepvuTen').value = nv.ten;
-  document.getElementById('nghiepvuMoTa').value = nv.mo_ta || '';
-  document.getElementById('nghiepvuDeleteBtn').style.display = 'block';
-  document.getElementById('nghiepvuModal').classList.add('show');
+function openEditNv(id) {
+  const nv=S.nghiep_vus.find(n=>n.id===id); if(!nv) return;
+  eM={nvId:id};
+  document.getElementById('nvModalTitle').textContent='Chỉnh sửa Nghiệp Vụ';
+  document.getElementById('nvTen').value=nv.ten;
+  document.getElementById('nvMoTa').value=nv.mo_ta||'';
+  document.getElementById('nvDeleteBtn').style.display='block';
+  openModal('nghiepvuModal');
 }
-function closeNghiepvuModal() { document.getElementById('nghiepvuModal').classList.remove('show'); }
 async function saveNghiepvu() {
-  const ten = document.getElementById('nghiepvuTen').value.trim();
-  if (!ten) return showToast('Vui lòng nhập tên nghiệp vụ');
-  const mo_ta = document.getElementById('nghiepvuMoTa').value.trim();
-  if (editingNghiepvuId) {
-    await db.from('nghiep_vus').update({ ten, mo_ta }).eq('id', editingNghiepvuId);
-  } else {
-    const maxOrder = Math.max(0, ...state.nghiep_vus.filter(n => n.vi_tri_id === currentVitriId).map(n => n.thu_tu));
-    await db.from('nghiep_vus').insert({ ten, mo_ta, vi_tri_id: currentVitriId, thu_tu: maxOrder + 1 });
-  }
-  closeNghiepvuModal();
-  showToast('Đã lưu');
+  const ten=document.getElementById('nvTen').value.trim();
+  if(!ten) return showToast('Vui lòng nhập tên nghiệp vụ');
+  const mo_ta=document.getElementById('nvMoTa').value.trim();
+  if(eM.nvId) await db.from('nghiep_vus').update({ten,mo_ta}).eq('id',eM.nvId);
+  else { const mo=Math.max(0,...S.nghiep_vus.filter(n=>n.vi_tri_id===eM.vitriId).map(n=>n.thu_tu)); await db.from('nghiep_vus').insert({ten,mo_ta,vi_tri_id:eM.vitriId,thu_tu:mo+1}); }
+  closeModal('nghiepvuModal'); showToast('Đã lưu');
 }
 async function deleteNghiepvu() {
-  if (!editingNghiepvuId) return;
-  if (!confirm('Xoá nghiệp vụ này? Toàn bộ bước quy trình sẽ bị xoá.')) return;
-  await db.from('nghiep_vus').delete().eq('id', editingNghiepvuId);
-  closeNghiepvuModal();
-  if (activeNghiepvuId === editingNghiepvuId) {
-    activeNghiepvuId = null;
-    document.getElementById('contentPane').classList.remove('active');
-    document.getElementById('welcomeScreen').style.display = '';
-  }
+  if(!eM.nvId||!confirm('Xoá nghiệp vụ? Toàn bộ bước quy trình sẽ bị xoá.')) return;
+  await db.from('nghiep_vus').delete().eq('id',eM.nvId);
+  closeModal('nghiepvuModal');
+  if(activeNvId===eM.nvId){activeNvId=null;activeVitriId&&renderVitriDetail(activeVitriId)||showWelcome();}
+  showToast('Đã xoá');
+}
+async function confirmDeleteNv(id) {
+  if(!confirm('Xoá nghiệp vụ này? Toàn bộ bước quy trình sẽ bị xoá.')) return;
+  await db.from('nghiep_vus').delete().eq('id',id);
+  activeNvId=null; activeVitriId&&renderVitriDetail(activeVitriId)||showWelcome();
   showToast('Đã xoá');
 }
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 // STEP MODAL
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 function openAddStep(nvId) {
-  editingStepId = null;
-  currentVitriId = nvId;
-  stepTags = [];
-  document.getElementById('stepModalTitle').textContent = 'Thêm Bước Quy Trình';
-  document.getElementById('stepTieuDe').value = '';
-  document.getElementById('stepMoTa').value = '';
-  document.getElementById('stepNote').value = '';
-  document.getElementById('stepDeleteBtn').style.display = 'none';
-  renderTagsEditor();
-  document.getElementById('stepModal').classList.add('show');
+  eM={nvId}; stepTags=[];
+  ['stepTieuDe','stepMoTa','stepNote'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('stepModalTitle').textContent='Thêm Bước Quy Trình';
+  document.getElementById('stepDeleteBtn').style.display='none';
+  renderTagsEditor(); openModal('stepModal');
 }
 function openEditStep(id) {
-  editingStepId = id;
-  const step = state.buoc_quy_trinhs.find(b => b.id === id);
-  if (!step) return;
-  document.getElementById('stepModalTitle').textContent = 'Chỉnh sửa Bước';
-  document.getElementById('stepTieuDe').value = step.tieu_de;
-  document.getElementById('stepMoTa').value = step.mo_ta || '';
-  document.getElementById('stepNote').value = step.critical_note || '';
-  try { stepTags = JSON.parse(step.tags || '[]'); } catch(e) { stepTags = []; }
-  document.getElementById('stepDeleteBtn').style.display = 'block';
-  renderTagsEditor();
-  document.getElementById('stepModal').classList.add('show');
+  const s=S.buoc_quy_trinhs.find(b=>b.id===id); if(!s) return;
+  eM={stepId:id};
+  document.getElementById('stepModalTitle').textContent='Chỉnh sửa Bước';
+  document.getElementById('stepTieuDe').value=s.tieu_de;
+  document.getElementById('stepMoTa').value=s.mo_ta||'';
+  document.getElementById('stepNote').value=s.critical_note||'';
+  try{stepTags=JSON.parse(s.tags||'[]');}catch(e){stepTags=[];}
+  document.getElementById('stepDeleteBtn').style.display='block';
+  renderTagsEditor(); openModal('stepModal');
 }
-function closeStepModal() { document.getElementById('stepModal').classList.remove('show'); }
 function renderTagsEditor() {
-  const ed = document.getElementById('tagsEditor');
-  const input = document.getElementById('tagInput');
-  ed.innerHTML = '';
-  stepTags.forEach(t => {
-    const chip = document.createElement('span');
-    chip.className = 'tag-chip';
-    chip.innerHTML = `${t}<span class="tag-chip-remove" onclick="removeTag('${t}')">×</span>`;
-    ed.appendChild(chip);
+  const ed=document.getElementById('tagsEditor');
+  const inp=document.getElementById('tagInput');
+  ed.innerHTML='';
+  stepTags.forEach(t=>{
+    const c=document.createElement('span'); c.className='tag-chip';
+    c.innerHTML=`${t}<span class="tag-chip-remove" onclick="removeTag('${t}')">×</span>`;
+    ed.appendChild(c);
   });
-  ed.appendChild(input);
+  ed.appendChild(inp);
 }
-function removeTag(t) { stepTags = stepTags.filter(x => x !== t); renderTagsEditor(); }
-function handleTagInput(e) {
-  if (e.key === 'Enter') {
-    const val = e.target.value.trim();
-    if (val && !stepTags.includes(val)) { stepTags.push(val); renderTagsEditor(); }
-    e.target.value = '';
-    e.preventDefault();
-  }
+function removeTag(t){stepTags=stepTags.filter(x=>x!==t);renderTagsEditor();}
+function handleTagInput(e){
+  if(e.key==='Enter'){const v=e.target.value.trim();if(v&&!stepTags.includes(v)){stepTags.push(v);renderTagsEditor();}e.target.value='';e.preventDefault();}
 }
 async function saveStep() {
-  const tieu_de = document.getElementById('stepTieuDe').value.trim();
-  if (!tieu_de) return showToast('Vui lòng nhập tiêu đề bước');
-  const mo_ta = document.getElementById('stepMoTa').value.trim();
-  const critical_note = document.getElementById('stepNote').value.trim();
-  const tags = JSON.stringify(stepTags);
-  const nvId = editingStepId ? state.buoc_quy_trinhs.find(b => b.id === editingStepId)?.nghiep_vu_id : currentVitriId;
-  if (editingStepId) {
-    await db.from('buoc_quy_trinhs').update({ tieu_de, mo_ta, critical_note, tags }).eq('id', editingStepId);
-  } else {
-    const maxOrder = Math.max(0, ...state.buoc_quy_trinhs.filter(b => b.nghiep_vu_id === nvId).map(b => b.thu_tu));
-    await db.from('buoc_quy_trinhs').insert({ tieu_de, mo_ta, critical_note, tags, nghiep_vu_id: nvId, thu_tu: maxOrder + 1 });
-  }
-  closeStepModal();
-  showToast('Đã lưu');
-}
-async function confirmDeleteStep(id) {
-  if (!confirm('Xoá bước này?')) return;
-  await db.from('buoc_quy_trinhs').delete().eq('id', id);
-  showToast('Đã xoá');
+  const tieu_de=document.getElementById('stepTieuDe').value.trim();
+  if(!tieu_de) return showToast('Vui lòng nhập tiêu đề bước');
+  const mo_ta=document.getElementById('stepMoTa').value.trim();
+  const critical_note=document.getElementById('stepNote').value.trim();
+  const tags=JSON.stringify(stepTags);
+  if(eM.stepId) { await db.from('buoc_quy_trinhs').update({tieu_de,mo_ta,critical_note,tags}).eq('id',eM.stepId); }
+  else { const nvId=eM.nvId; const mo=Math.max(0,...S.buoc_quy_trinhs.filter(b=>b.nghiep_vu_id===nvId).map(b=>b.thu_tu)); await db.from('buoc_quy_trinhs').insert({tieu_de,mo_ta,critical_note,tags,nghiep_vu_id:nvId,thu_tu:mo+1}); }
+  closeModal('stepModal'); showToast('Đã lưu');
 }
 async function deleteStep() {
-  if (!editingStepId) return;
-  if (!confirm('Xoá bước này?')) return;
-  await db.from('buoc_quy_trinhs').delete().eq('id', editingStepId);
-  closeStepModal();
+  if(!eM.stepId||!confirm('Xoá bước này?')) return;
+  await db.from('buoc_quy_trinhs').delete().eq('id',eM.stepId);
+  closeModal('stepModal'); showToast('Đã xoá');
+}
+async function confirmDeleteStep(id) {
+  if(!confirm('Xoá bước này?')) return;
+  await db.from('buoc_quy_trinhs').delete().eq('id',id);
   showToast('Đã xoá');
 }
 
-// ═══════════════════════════════════════════
-// PEOPLE DIRECTORY
-// ═══════════════════════════════════════════
-function openPeopleModal() {
-  renderPeopleList();
-  document.getElementById('peopleModal').classList.add('show');
-}
-function closePeopleModal() { document.getElementById('peopleModal').classList.remove('show'); }
+// ═══════════════════════════════════
+// PEOPLE
+// ═══════════════════════════════════
+let localPeople = [];
+function openPeopleModal() { localPeople=[...S.people]; renderPeopleList(); openModal('peopleModal'); }
 function renderPeopleList() {
-  const list = document.getElementById('peopleList');
-  list.innerHTML = state.people.map(p => `
-    <div class="people-row" data-id="${p.id}">
+  document.getElementById('peopleList').innerHTML=localPeople.map(p=>
+    `<div class="people-row" data-id="${p.id}">
       <span class="people-role">@${p.vai_tro}</span>
       <input class="people-name-input" value="${p.ten_hien_thi}" placeholder="Tên người..." data-id="${p.id}">
-      <button class="people-delete" onclick="deletePerson('${p.id}')">✕</button>
-    </div>`).join('');
+      <button class="people-delete" onclick="removePerson('${p.id}')">✕</button>
+    </div>`
+  ).join('');
 }
 function addPeopleRow() {
-  const role = prompt('Nhập vai trò (không dấu, không cách, VD: saleadmin):');
-  if (!role) return;
-  const name = prompt('Nhập tên người đảm nhận:');
-  if (!name) return;
-  state.people.push({ id: 'new_' + Date.now(), vai_tro: role, ten_hien_thi: name });
+  const role=prompt('Nhập vai trò (không dấu, không cách, VD: saleadmin):');
+  if(!role) return;
+  const name=prompt('Nhập tên người đảm nhận:');
+  if(!name) return;
+  localPeople.push({id:'new_'+Date.now(),vai_tro:role,ten_hien_thi:name});
   renderPeopleList();
 }
-async function deletePerson(id) {
-  if (id.startsWith('new_')) { state.people = state.people.filter(p => p.id !== id); renderPeopleList(); return; }
-  await db.from('people').delete().eq('id', id);
-  showToast('Đã xoá');
-}
+function removePerson(id) { localPeople=localPeople.filter(p=>p.id!==id); renderPeopleList(); }
 async function savePeople() {
-  const rows = document.querySelectorAll('.people-row');
-  for (const row of rows) {
-    const id = row.dataset.id;
-    const name = row.querySelector('.people-name-input').value.trim();
-    if (!name) continue;
-    if (id.startsWith('new_')) {
-      const vai_tro = row.querySelector('.people-role').textContent.replace('@','');
-      await db.from('people').insert({ vai_tro, ten_hien_thi: name });
-    } else {
-      await db.from('people').update({ ten_hien_thi: name }).eq('id', id);
-    }
+  const rows=document.querySelectorAll('.people-row');
+  for(const row of rows) {
+    const id=row.dataset.id; const name=row.querySelector('.people-name-input').value.trim(); if(!name) continue;
+    if(id.startsWith('new_')) { const vai_tro=row.querySelector('.people-role').textContent.replace('@',''); await db.from('people').insert({vai_tro,ten_hien_thi:name}); }
+    else await db.from('people').update({ten_hien_thi:name}).eq('id',id);
   }
-  closePeopleModal();
-  showToast('Đã lưu People Directory');
+  // delete removed
+  const currentIds=Array.from(rows).map(r=>r.dataset.id).filter(id=>!id.startsWith('new_'));
+  for(const p of S.people) { if(!currentIds.includes(p.id)) await db.from('people').delete().eq('id',p.id); }
+  closeModal('peopleModal'); showToast('Đã lưu People Directory');
 }
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 // QTT MODAL
-// ═══════════════════════════════════════════
-function openAddQttModal() {
-  editingQttId = null;
-  qttSelectedNghiepvus = [];
-  document.getElementById('qttModalTitle').textContent = 'Thêm Quy Trình Tổng Thể';
-  document.getElementById('qttTen').value = '';
-  document.getElementById('qttMoTa').value = '';
-  document.getElementById('qttDeleteBtn').style.display = 'none';
-  renderQttSelector();
-  document.getElementById('qttModal').classList.add('show');
+// ═══════════════════════════════════
+function openAddQtt() {
+  eM={}; qttSelectedNvs=[];
+  document.getElementById('qttModalTitle').textContent='Thêm Quy Trình Tổng Thể';
+  ['qttTen','qttMoTa'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('qttDeleteBtn').style.display='none';
+  renderQttSelector(); openModal('qttModal');
 }
 function openEditQtt(id) {
-  editingQttId = id;
-  const qtt = state.quy_trinh_tong_thes.find(q => q.id === id);
-  if (!qtt) return;
-  document.getElementById('qttModalTitle').textContent = 'Chỉnh sửa Quy Trình';
-  document.getElementById('qttTen').value = qtt.ten;
-  document.getElementById('qttMoTa').value = qtt.mo_ta || '';
-  qttSelectedNghiepvus = state.qtt_nghiep_vus.filter(q => q.quy_trinh_id === id).sort((a,b) => a.thu_tu - b.thu_tu).map(q => q.nghiep_vu_id);
-  document.getElementById('qttDeleteBtn').style.display = 'block';
-  renderQttSelector();
-  document.getElementById('qttModal').classList.add('show');
+  const qtt=S.quy_trinh_tong_thes.find(q=>q.id===id); if(!qtt) return;
+  eM={qttId:id};
+  document.getElementById('qttModalTitle').textContent='Chỉnh sửa Quy Trình';
+  document.getElementById('qttTen').value=qtt.ten;
+  document.getElementById('qttMoTa').value=qtt.mo_ta||'';
+  qttSelectedNvs=S.qtt_nghiep_vus.filter(q=>q.quy_trinh_id===id).sort((a,b)=>a.thu_tu-b.thu_tu).map(q=>q.nghiep_vu_id);
+  document.getElementById('qttDeleteBtn').style.display='block';
+  renderQttSelector(); openModal('qttModal');
 }
-function closeQttModal() { document.getElementById('qttModal').classList.remove('show'); }
 function renderQttSelector() {
-  const sel = document.getElementById('qttNghiepvuSelector');
-  const selectedHtml = qttSelectedNghiepvus.map((nvId, i) => {
-    const nv = state.nghiep_vus.find(n => n.id === nvId);
-    const vt = nv ? state.vi_tris.find(v => v.id === nv.vi_tri_id) : null;
-    const mang = vt ? state.mangs.find(m => m.id === vt.mang_id) : null;
-    return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface2);border-radius:4px;margin-bottom:6px;">
-      <span style="font-family:'DM Mono',monospace;font-size:11px;width:20px;color:var(--text-dim)">${i+1}</span>
-      <span style="flex:1;font-size:13px;">${nv?.ten||'?'}</span>
-      <span style="font-size:11px;color:var(--text-dim);">${mang?.ten||''} / ${vt?.ten||''}</span>
-      <button onclick="removeQttNv('${nvId}')" style="border:none;background:none;cursor:pointer;color:var(--text-dim);font-size:14px;">✕</button>
+  const sel=document.getElementById('qttNvSelector');
+  const selHtml=qttSelectedNvs.map((nvId,i)=>{
+    const nv=S.nghiep_vus.find(n=>n.id===nvId);
+    const vt=nv?S.vi_tris.find(v=>v.id===nv.vi_tri_id):null;
+    const mang=vt?S.mangs.find(m=>m.id===vt.mang_id):null;
+    return `<div class="qtt-nv-row">
+      <span class="qtt-nv-idx">${i+1}</span>
+      <span class="qtt-nv-name">${nv?.ten||'?'}</span>
+      <span class="qtt-nv-dept">${mang?.ten||''} / ${vt?.ten||''}</span>
+      <button class="qtt-nv-remove" onclick="removeQttNv('${nvId}')">✕</button>
     </div>`;
   }).join('');
-
-  const availableNvs = state.nghiep_vus.filter(n => !qttSelectedNghiepvus.includes(n.id));
-  const optionsHtml = availableNvs.map(n => {
-    const vt = state.vi_tris.find(v => v.id === n.vi_tri_id);
-    const mang = vt ? state.mangs.find(m => m.id === vt.mang_id) : null;
+  const available=S.nghiep_vus.filter(n=>!qttSelectedNvs.includes(n.id));
+  const opts=available.map(n=>{
+    const vt=S.vi_tris.find(v=>v.id===n.vi_tri_id);
+    const mang=vt?S.mangs.find(m=>m.id===vt.mang_id):null;
     return `<option value="${n.id}">${mang?.ten||''} / ${vt?.ten||''} / ${n.ten}</option>`;
   }).join('');
-
-  sel.innerHTML = `
-    <div style="margin-bottom:8px;">${selectedHtml}</div>
-    <select class="form-select" onchange="addQttNv(this.value);this.value=''">
-      <option value="">+ Chọn nghiệp vụ để thêm...</option>
-      ${optionsHtml}
-    </select>`;
+  sel.innerHTML=`<div class="qtt-nv-selected">${selHtml}</div><select class="form-select" onchange="addQttNv(this.value);this.value=''"><option value="">+ Chọn nghiệp vụ để thêm...</option>${opts}</select>`;
 }
-function addQttNv(nvId) { if (nvId) { qttSelectedNghiepvus.push(nvId); renderQttSelector(); } }
-function removeQttNv(nvId) { qttSelectedNghiepvus = qttSelectedNghiepvus.filter(id => id !== nvId); renderQttSelector(); }
+function addQttNv(id){if(id){qttSelectedNvs.push(id);renderQttSelector();}}
+function removeQttNv(id){qttSelectedNvs=qttSelectedNvs.filter(i=>i!==id);renderQttSelector();}
 async function saveQtt() {
-  const ten = document.getElementById('qttTen').value.trim();
-  if (!ten) return showToast('Vui lòng nhập tên quy trình');
-  const mo_ta = document.getElementById('qttMoTa').value.trim();
-  let qttId = editingQttId;
-  if (qttId) {
-    await db.from('quy_trinh_tong_thes').update({ ten, mo_ta }).eq('id', qttId);
-    await db.from('qtt_nghiep_vus').delete().eq('quy_trinh_id', qttId);
-  } else {
-    const maxOrder = Math.max(0, ...state.quy_trinh_tong_thes.map(q => q.thu_tu));
-    const res = await db.from('quy_trinh_tong_thes').insert({ ten, mo_ta, thu_tu: maxOrder + 1 }).select().single();
-    qttId = res.data.id;
-  }
-  for (let i = 0; i < qttSelectedNghiepvus.length; i++) {
-    await db.from('qtt_nghiep_vus').insert({ quy_trinh_id: qttId, nghiep_vu_id: qttSelectedNghiepvus[i], thu_tu: i + 1 });
-  }
-  closeQttModal();
-  showToast('Đã lưu');
+  const ten=document.getElementById('qttTen').value.trim();
+  if(!ten) return showToast('Vui lòng nhập tên quy trình');
+  const mo_ta=document.getElementById('qttMoTa').value.trim();
+  let qttId=eM.qttId;
+  if(qttId) { await db.from('quy_trinh_tong_thes').update({ten,mo_ta}).eq('id',qttId); await db.from('qtt_nghiep_vus').delete().eq('quy_trinh_id',qttId); }
+  else { const mo=Math.max(0,...S.quy_trinh_tong_thes.map(q=>q.thu_tu)); const res=await db.from('quy_trinh_tong_thes').insert({ten,mo_ta,thu_tu:mo+1}).select().single(); qttId=res.data.id; }
+  for(let i=0;i<qttSelectedNvs.length;i++) await db.from('qtt_nghiep_vus').insert({quy_trinh_id:qttId,nghiep_vu_id:qttSelectedNvs[i],thu_tu:i+1});
+  closeModal('qttModal'); showToast('Đã lưu');
 }
 async function deleteQtt() {
-  if (!editingQttId) return;
-  if (!confirm('Xoá quy trình này?')) return;
-  await db.from('quy_trinh_tong_thes').delete().eq('id', editingQttId);
-  closeQttModal();
-  showToast('Đã xoá');
+  if(!eM.qttId||!confirm('Xoá quy trình này?')) return;
+  await db.from('quy_trinh_tong_thes').delete().eq('id',eM.qttId);
+  closeModal('qttModal'); activeQttId=null; showWelcome(); showToast('Đã xoá');
 }
 
-// ═══════════════════════════════════════════
-// DRAG & DROP (Steps)
-// ═══════════════════════════════════════════
-let dragSrcId = null;
-function dragStart(e, type) {
-  dragSrcId = e.currentTarget.dataset.id;
-  e.currentTarget.classList.add('dragging');
-}
-function dragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
-async function dropStep(e, nvId) {
+// ═══════════════════════════════════
+// DRAG & DROP STEPS
+// ═══════════════════════════════════
+let dragId=null;
+function dragStart(e){dragId=e.currentTarget.dataset.id;e.currentTarget.classList.add('dragging');}
+function dragOver(e){e.preventDefault();document.querySelectorAll('.step-row').forEach(el=>el.classList.remove('drag-over-top'));e.currentTarget.classList.add('drag-over-top');}
+async function dropStep(e,nvId){
   e.preventDefault();
-  document.querySelectorAll('.step-row').forEach(el => el.classList.remove('drag-over', 'dragging'));
-  const targetId = e.currentTarget.dataset.id;
-  if (!dragSrcId || dragSrcId === targetId) return;
-  const steps = state.buoc_quy_trinhs.filter(b => b.nghiep_vu_id === nvId).sort((a,b) => a.thu_tu - b.thu_tu);
-  const srcIdx = steps.findIndex(s => s.id === dragSrcId);
-  const tgtIdx = steps.findIndex(s => s.id === targetId);
-  if (srcIdx < 0 || tgtIdx < 0) return;
-  const reordered = [...steps];
-  const [moved] = reordered.splice(srcIdx, 1);
-  reordered.splice(tgtIdx, 0, moved);
-  for (let i = 0; i < reordered.length; i++) {
-    await db.from('buoc_quy_trinhs').update({ thu_tu: i + 1 }).eq('id', reordered[i].id);
-  }
-  dragSrcId = null;
+  document.querySelectorAll('.step-row').forEach(el=>el.classList.remove('drag-over-top','dragging'));
+  const tgtId=e.currentTarget.dataset.id;
+  if(!dragId||dragId===tgtId) return;
+  const steps=S.buoc_quy_trinhs.filter(b=>b.nghiep_vu_id===nvId).sort((a,b)=>a.thu_tu-b.thu_tu);
+  const si=steps.findIndex(s=>s.id===dragId), ti=steps.findIndex(s=>s.id===tgtId);
+  if(si<0||ti<0) return;
+  const r=[...steps]; const [m]=r.splice(si,1); r.splice(ti,0,m);
+  for(let i=0;i<r.length;i++) await db.from('buoc_quy_trinhs').update({thu_tu:i+1}).eq('id',r[i].id);
+  dragId=null;
 }
 
-// ═══════════════════════════════════════════
-// BACKUP & RESTORE
-// ═══════════════════════════════════════════
-function openBackupModal() { document.getElementById('backupModal').classList.add('show'); }
-function closeBackupModal() { document.getElementById('backupModal').classList.remove('show'); }
-async function exportBackup() {
+// ═══════════════════════════════════
+// BACKUP
+// ═══════════════════════════════════
+function openBackupModal(){openModal('backupModal');}
+async function exportBackup(){
   await loadAll();
-  const backup = { version: 1, exported_at: new Date().toISOString(), ...state };
-  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `sotay_backup_${new Date().toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('Đã xuất backup');
+  const blob=new Blob([JSON.stringify({version:1,exported_at:new Date().toISOString(),...S},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`sotay_backup_${new Date().toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`;
+  a.click(); showToast('Đã xuất backup');
 }
-async function importBackup(input) {
-  const file = input.files[0];
-  if (!file) return;
-  if (!confirm('⚠ Import sẽ XOÁ TOÀN BỘ dữ liệu hiện tại và thay bằng dữ liệu từ file. Tiếp tục?')) return;
-  const text = await file.text();
-  const data = JSON.parse(text);
+async function importBackup(input){
+  const file=input.files[0]; if(!file) return;
+  if(!confirm('⚠ Import sẽ XOÁ TOÀN BỘ dữ liệu hiện tại. Tiếp tục?')) return;
+  const data=JSON.parse(await file.text());
   showToast('Đang import...');
   try {
-    await db.from('qtt_nghiep_vus').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-    await db.from('quy_trinh_tong_thes').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-    await db.from('buoc_quy_trinhs').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-    await db.from('nghiep_vus').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-    await db.from('vi_tris').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-    await db.from('mangs').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-    await db.from('people').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-    if (data.mangs?.length) await db.from('mangs').insert(data.mangs);
-    if (data.vi_tris?.length) await db.from('vi_tris').insert(data.vi_tris);
-    if (data.nghiep_vus?.length) await db.from('nghiep_vus').insert(data.nghiep_vus);
-    if (data.buoc_quy_trinhs?.length) await db.from('buoc_quy_trinhs').insert(data.buoc_quy_trinhs);
-    if (data.people?.length) await db.from('people').insert(data.people);
-    if (data.quy_trinh_tong_thes?.length) await db.from('quy_trinh_tong_thes').insert(data.quy_trinh_tong_thes);
-    if (data.qtt_nghiep_vus?.length) await db.from('qtt_nghiep_vus').insert(data.qtt_nghiep_vus);
-    closeBackupModal();
-    showToast('Import thành công!');
-  } catch(e) {
-    showToast('Lỗi khi import: ' + e.message);
-  }
+    const uuid0='00000000-0000-0000-0000-000000000000';
+    await db.from('qtt_nghiep_vus').delete().neq('id',uuid0);
+    await db.from('quy_trinh_tong_thes').delete().neq('id',uuid0);
+    await db.from('buoc_quy_trinhs').delete().neq('id',uuid0);
+    await db.from('nghiep_vus').delete().neq('id',uuid0);
+    await db.from('vi_tris').delete().neq('id',uuid0);
+    await db.from('mangs').delete().neq('id',uuid0);
+    await db.from('people').delete().neq('id',uuid0);
+    if(data.mangs?.length) await db.from('mangs').insert(data.mangs);
+    if(data.vi_tris?.length) await db.from('vi_tris').insert(data.vi_tris);
+    if(data.nghiep_vus?.length) await db.from('nghiep_vus').insert(data.nghiep_vus);
+    if(data.buoc_quy_trinhs?.length) await db.from('buoc_quy_trinhs').insert(data.buoc_quy_trinhs);
+    if(data.people?.length) await db.from('people').insert(data.people);
+    if(data.quy_trinh_tong_thes?.length) await db.from('quy_trinh_tong_thes').insert(data.quy_trinh_tong_thes);
+    if(data.qtt_nghiep_vus?.length) await db.from('qtt_nghiep_vus').insert(data.qtt_nghiep_vus);
+    closeModal('backupModal'); showToast('Import thành công!');
+  } catch(e) { showToast('Lỗi import: '+e.message); }
 }
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
+// MODAL HELPERS
+// ═══════════════════════════════════
+function openModal(id){
+  document.getElementById(id).classList.add('show');
+  if(id==='passcodeOverlay'){document.getElementById('passcodeInput').value='';handlePasscodeInput('');setTimeout(()=>document.getElementById('passcodeInput').focus(),100);}
+}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show');}));
+
+// ═══════════════════════════════════
 // TOAST
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 let toastTimer;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
-}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500);}
 
-// Close modals on overlay click
-document.querySelectorAll('.overlay').forEach(overlay => {
-  overlay.addEventListener('click', e => {
-    if (e.target === overlay) overlay.classList.remove('show');
-  });
-});
-
-// ═══════════════════════════════════════════
-// START
-// ═══════════════════════════════════════════
 init();
 </script>
 </body>
